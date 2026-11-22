@@ -7,20 +7,52 @@ Download the latest `PitySense-Setup-x.y.z.exe` from
 [Releases](https://github.com/MaleficZenkai/pity-sense-releases/releases/latest). Once
 installed, it updates itself.
 
-## Getting started (about two minutes)
+## Getting started (about a minute)
 1. **Install and open Pity Sense.** Windows may warn that the publisher is unknown — the
    installer isn't signed yet. Choose *More info → Run anyway*.
-2. **Add the overlay to OBS.** In Pity Sense, Settings → OBS: paste your OBS WebSocket
-   password (OBS: *Tools → WebSocket Server Settings → Enable WebSocket server → Show
-   Connect Info*) and click **Connect**. Pity Sense adds the overlay to your scene and keeps
-   it up to date by itself. Using Streamlabs or something else? *Settings → Overlay → Add
-   the overlay by hand* gives you the address to add as a browser source.
-3. **Start your game.** Pity Sense finds the game window by itself.
-4. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
+2. **Follow the four setup screens.** They open by themselves the first time:
+   - **Open your game** — Pity Sense finds it by itself. It only looks at the picture; it
+     never touches the game.
+   - **Put it on your stream** — *OBS: Add it for me* finds OBS on your PC, connects with
+     OBS's own settings and adds the overlay to your scenes. Nothing to type. If OBS's
+     WebSocket server is switched off, the screen shows the one switch to turn on
+     (*Tools → WebSocket Server Settings → Enable WebSocket server*). Streamlabs, Meld or
+     something else: *Copy link* and add it as a Browser source, 1920×1080.
+   - **Where's your pity now?** — let it read your pull history from the game (every
+     banner at once), type it, or *New account*.
+   - **You're live-ready** — *Test a pull* sends a pretend pull to your stream to check it.
+3. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
    with your game.
-5. **Set your current pity** on the Live tab (the number the game shows under your pulls).
 
-The Live tab shows these as a checklist and ticks them off as you go.
+You can skip any step and do it later from *Settings → Advanced*.
+
+## The main screen
+Everything you need while pulling, at a glance:
+- **Pity** — the big number, out of the banner's hard pity, with a bar that shows where
+  soft pity starts, and the 50/50 / Guaranteed tag.
+- **Soft pity in · Pulls ready · 5★ in next 10** — how far, how many you can pull with what
+  you have, and your odds.
+- **Pull session** — *Start* before you pull, *End* after.
+- **Last 10 pulls** and **Recent 5★** — with the character's or weapon's picture once
+  Pity Sense has seen it on your screen.
+- **Undo last change**, and the full **Pull log**.
+
+When Pity Sense needs an answer (did that 5★ win the 50/50? count that pull?), it asks
+with big one-tap buttons at the bottom; *Ask me later* puts the question away. The gear
+opens **Settings**: the overlay's look, colour, corner and size, the 5★/4★ moments,
+the recap, *Someone else's account*, the panel's language, Twitch, *Test it on stream*,
+and **Advanced** — the full panel: pull log, detection, OBS, Twitch setup, help.
+
+## Looks
+Three overlay looks, each in your own colour (*Settings → Overlay look / Colour*):
+- **Glass** — a small frosted card.
+- **Minimal** — just the numbers and a tick bar over the game, no card.
+- **Arcade** — a neon frame and pixel type.
+
+**Character and weapon pictures** come from your own screen: when a 5★ (or a 4★, with
+4★ names on) is revealed, Pity Sense keeps a small picture of it by name, on your PC. It
+never downloads game art. Pulls made before Pity Sense saw them show a coloured tile
+instead.
 
 ## What the card shows
 - **Pity** — pulls since your last 5★, out of the hard pity for that banner (90 for a
@@ -42,8 +74,8 @@ the counting.
 retry by itself: in OBS, double-click the Pity Sense source → *Refresh cache of current
 page*. Turn on *Start with Windows* (Pity Sense offers it) so it's always running first.
 
-**Pulling on a viewer's account?** Tick *Pulling on someone else's account* on the Live tab;
-Pity Sense ignores everything until you untick it.
+**Pulling on a viewer's account?** Turn on *Settings → Someone else's account*; Pity Sense
+ignores everything until you turn it off.
 
 ## The 50/50 and guarantees
 Pity Sense can't see a 50/50 you lost before you installed it, so for each banner it asks
@@ -53,7 +85,7 @@ win, or were you guaranteed?"**. Any 5★'s result can be corrected later: *Last
 Change*.
 
 ## Fixing a number
-*Live → Fix the numbers* lets you set the pity, the 50/50, add or remove pulls, and **Undo**
+*Settings → Advanced → Live → Fix the numbers* lets you set the pity, the 50/50, add or remove pulls, and **Undo**
 takes back the last change. Every change is kept in a log (the Pull log tab) so you can
 always see where a number came from. You can export the whole history as a spreadsheet.
 
