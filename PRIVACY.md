@@ -1,0 +1,199 @@
+<!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
+# Pity Sense — Privacy Policy
+
+*Last updated: 29 November 2026*
+
+This policy explains what information the Pity Sense desktop app for Windows ("Pity
+Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
+Gripman**, an individual developer in the United States ("we", "us"). For the purposes of
+data-protection law (such as the EU/UK GDPR), David Gripman is the controller of any
+personal information we receive. Contact: pitysensesupport@gmail.com, or the Pity
+Sense Discord, https://discord.gg/EgxNcPzcWs
+
+## The short version
+
+- Pity Sense has **no accounts, no telemetry, no analytics and no ads**.
+- **Everything it keeps is on your PC**, in `%APPDATA%\Pity Sense`. We don't receive it.
+- It connects to the internet only to: **check for updates** and **download game packs**
+  (GitHub); talk to **Twitch**, if you connect Twitch; and, **only when you click
+  *Check***, send the game's own history link to **the game publisher's official server**.
+- **Problem reports are switched off** in this version: nothing is sent to us.
+- We get information about you only if you **send it to us yourself** (a diagnostics file,
+  a message on Discord).
+- **We don't sell or share your personal information**, and we never will.
+
+## 1. What Pity Sense keeps on your PC
+
+All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tray menu →
+*Open data folder*). We can't see it.
+
+| What | Why | How long |
+|---|---|---|
+| **Your numbers**: pity, 50/50 and guarantees, session stats, pulls available, the pull log (the last 40 pulls), settings, learned digit shapes (`store\`) | The tracker's job | Until you delete them; 14 daily backups (`store\backups\`) |
+| **Pull history** (`history\`): a record of every change to your numbers | So every number can be explained, undone and exported | Until you delete it |
+| **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
+| **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
+| **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
+| **Logs** (`logs\`): what the app and the detector did, with passwords, tokens and history links cut out | To find problems | Daily logs 14 days; `app.log` rolled over at 2 MB |
+| **Crash dumps** (`Crashpad\`), if the app crashes | To find the cause, if you send one | 10 newest. Never uploaded |
+| **The OBS WebSocket password and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect, or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
+| **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
+| **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
+| The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
+| Downloaded game packs (`packs.json`), a key that lets a newer start of Pity Sense close the old one (`handover.key`), and the updater's own files (including a random installation number, `.updaterId`, used for staged roll-outs) | Running and updating the app | Replaced as they change |
+
+Pity Sense captures **only the game window you pick** (video only, never your microphone or
+camera). To find the game, it looks at the titles of the windows open on your PC; the list
+isn't saved or sent anywhere. Pictures of the game can show what the game shows — for
+example your in-game name or UID — and they stay on your PC like everything else here.
+
+## 2. What leaves your PC, and when
+
+### Update checks — GitHub
+At start and then every 6 hours, Pity Sense asks the public release page on GitHub
+(`github.com/MaleficZenkai/pity-sense-releases`) whether there is a newer version, and
+downloads it if there is. GitHub (owned by Microsoft) receives what any download sends: your
+**IP address**, the request itself (which shows the installed version and update channel)
+and standard technical details. The updater component (electron-updater) may also send the
+random installation number described above; it isn't linked to you or your accounts.
+GitHub's privacy statement applies.
+
+### Game packs — GitHub
+About once an hour, Pity Sense downloads a small signed file of game data (new
+characters, banners and screen labels) from `raw.githubusercontent.com`. GitHub receives
+your IP address and standard technical details; nothing else is sent.
+
+### Twitch — only if you connect it
+If you click *Connect Twitch*, Pity Sense asks Twitch (`id.twitch.tv`) for a short code,
+and you approve it on Twitch's own page (twitch.tv/activate) in your browser. Pity Sense then talks
+to Twitch (`id.twitch.tv`, `api.twitch.tv`, `irc-ws.chat.twitch.tv`) using your login
+tokens: to check the login (about once an hour) and renew it before it runs out, read your channel's chat and post messages (for the chat
+commands and announcements you switch on), and to start and end Predictions and make clips
+(if you switch those on). Chat messages are read only to spot commands; they aren't saved,
+except the viewer names in section 1. Disconnecting stops all of it; you can also remove
+Pity Sense's access at https://www.twitch.tv/settings/connections. Twitch's privacy notice
+applies.
+
+### The game's own history — only when you click *Check*
+When you open the pull history inside the game, the game saves that page's address (the
+"history link") in its own log or cache files. The link includes a key, made by the game,
+that opens **your** pull history for about a day. When you click *Check*, Pity Sense:
+
+1. reads those files of the game to find the link (Honkai: Star Rail: `Player.log` and the
+   in-game browser's cache; Wuthering Waves: the in-game browser's `debug.log`, found
+   through the folder you chose, Windows' list of programs that ran, or the usual install
+   folders);
+2. sends the link's details to **the publisher's official history server only** —
+   HoYoverse's (`public-operation-hkrpg-sg.hoyoverse.com` or
+   `public-operation-hkrpg.mihoyo.com`) for Star Rail, Kuro Games'
+   (`gmserver-api.aki-game2.net` or `gmserver-api.aki-game2.com`) for Wuthering Waves —
+   the same request the game's history page makes, one at a time;
+3. uses the records that come back (item, rarity, time) to work out your pity and 50/50,
+   and shows them next to Pity Sense's own numbers.
+
+The link is **never saved, never written to a log and never sent anywhere else**, and the
+records aren't kept — only the numbers you choose to use. The publisher learns that your
+history was requested, as it does when you open it in the game; the publisher's own
+privacy policy applies (you can find it in the game's settings or on its website).
+
+### OBS — on your PC
+Pity Sense connects to OBS's WebSocket server on your PC (or at the address you type), with
+the password OBS shows. If you click *Add it for me*, it reads that address and password
+from OBS's own settings file on your PC. Nothing goes over the internet.
+
+### Other programs on your PC
+Pity Sense runs a small server that only this PC can reach (`127.0.0.1`). Your streaming
+app loads the overlay from it, and programs such as Streamer.bot can follow your pity and
+pulls through a read-only feed. It carries numbers, never passwords or logins.
+
+### Links you click
+Links in the app (the user guide, Twitch, GitHub, OBS) open in your own web browser, under
+that website's policies.
+
+## 3. What we never do
+
+- No telemetry, analytics, tracking, fingerprinting or ads.
+- No accounts and no sign-up.
+- No sending your numbers, pictures, recordings, logs or crash dumps anywhere by
+  themselves. (Problem reports exist in the code, but are switched off and can't be sent in
+  this version. If we ever turn them on, they will be off until you switch them on, and
+  this policy will say exactly what they contain first.)
+- No selling, renting or sharing of personal information, and no use of it for
+  advertising.
+
+## 4. What we receive — only what you send us
+
+**Diagnostics file.** *Settings → App → Save diagnostics* makes a file on your PC. It is
+created only when you click, and it reaches us only if you send it. It contains: the
+versions of Pity Sense and its parts; your Windows version, processor count, memory size
+and language; the update state; the app's settings and the tracker's settings; the
+tracker's health (capture, speed, detector); how much of the PC Pity Sense used; the sizes
+of the files in the data folder; and the last few hundred lines of the logs. Before it is
+written, passwords, tokens, cookies, history links and anything that looks like a secret
+are removed, the Twitch account is reduced to "connected: yes/no", and your Windows user
+name is taken out of folder paths. It contains no pictures, videos or crash dumps. Recent
+log lines can mention recent pulls and numbers. You can open the file and read it before
+you send it.
+
+**Discord and messages.** If you ask for help on our Discord server, Discord's privacy
+policy applies (https://discord.com/privacy). We see your Discord name and what you post or
+send — for example a diagnostics file, a pull video or a screenshot.
+
+**How we use it.** Only to help you and to fix and improve Pity Sense. Our lawful basis is
+our legitimate interest in supporting the people who use Pity Sense and making it work
+properly (GDPR Art. 6(1)(f)), or your consent where you give it. We keep what you send for
+as long as it is useful for that, and delete it when you ask. We don't share it, except
+with service providers that help us provide support (such as Discord itself), or if the
+law requires.
+
+## 5. Your choices and rights
+
+- **Delete everything Pity Sense keeps**: uninstall it (Windows Settings → Apps), then
+  delete the folder `%APPDATA%\Pity Sense`. Uninstalling alone keeps your numbers, so a
+  reinstall can carry on.
+- **Stop Twitch**: *Disconnect* in the app, and remove access at
+  https://www.twitch.tv/settings/connections.
+- **Never send the history link**: don't click *Check*.
+- **Update checks** can't be switched off in this version: they keep Pity Sense safe and
+  working with game updates.
+
+Depending on where you live (for example the EEA, the UK or California), you have rights
+over personal information we hold about you: to know what it is and get a copy, to have it
+corrected or deleted, to object to or restrict its use, and to complain to your
+data-protection authority. Because Pity Sense keeps your information on your own PC, we
+usually hold nothing about you unless you sent it to us. To use these rights, email
+pitysensesupport@gmail.com (or ask on Discord). We won't treat you differently for using them.
+
+**California (CCPA/CPRA):** in the last 12 months we have not sold or shared personal
+information (as those laws define it) and we don't use sensitive personal information for
+anything beyond what you send it for.
+
+## 6. Children
+
+Pity Sense is not directed at children under 13 (or the minimum age in your country), and
+we don't knowingly collect personal information from them. If you believe a child has sent
+us personal information, contact us and we will delete it.
+
+## 7. Security
+
+Pity Sense's local server answers only this PC and only its own pages; the OBS password
+and Twitch token are encrypted for your Windows user; updates and game packs are checked
+before they are used; logs and diagnostics have secrets removed. No software is perfectly
+secure, so keep Windows and your accounts protected too.
+
+## 8. Where information goes
+
+We are in the United States. GitHub, Twitch, Discord and the game publishers run servers
+in many countries, under their own policies. When you send us something, it may be stored
+in the United States.
+
+## 9. Changes
+
+When Pity Sense starts handling information differently, we update this policy first and
+change the date above. Big changes will also be in the app's *What's new* or on our
+Discord. The current version always comes with the app.
+
+## 10. Contact
+
+David Gripman — email pitysensesupport@gmail.com, or the Pity Sense Discord:
+https://discord.gg/EgxNcPzcWs
