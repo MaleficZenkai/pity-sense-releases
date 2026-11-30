@@ -10,7 +10,10 @@ installed, it updates itself.
 ## Getting started (about a minute)
 1. **Install and open Pity Sense.** Windows may warn that the publisher is unknown — the
    installer isn't signed yet. Choose *More info → Run anyway*.
-2. **Follow the four setup screens.** They open by themselves the first time:
+2. **Agree to the Terms.** The first screen links the Terms of Use and the Privacy Policy
+   (*Show* opens each inside the app). *I agree* goes on; *Not now — quit* closes Pity
+   Sense, and it asks again next time. It asks once more only if the Terms change.
+3. **Follow the four setup screens.** They open by themselves the first time:
    - **Open your game** — Pity Sense finds it by itself. It only looks at the picture; it
      never touches the game.
    - **Put it on your stream** — *OBS: Add it for me* finds OBS on your PC, connects with
@@ -21,12 +24,34 @@ installed, it updates itself.
    - **Where's your pity now?** — let it read your pull history from the game (every
      banner at once), type it, or *New account*.
    - **You're live-ready** — *Test a pull* sends a pretend pull to your stream to check it.
-3. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
+4. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
    with your game.
 
-You can skip any step and do it later from *Settings → Advanced*.
+You can skip any step (*Skip setup*) and do it later from *Advanced*. Setup is asked only
+once, even if Pity Sense later moves to another port.
 
-## The main screen
+## Finding your way around
+**In a normal-sized window** there's a side menu on the left:
+- **Live** — everything you need while pulling (below), with a live preview of your
+  overlay beside your pity.
+- **Pull log** — every pull Pity Sense counted, with its pictures, and what it saw.
+- **Overlay** — how the overlay looks on stream (see *The Overlay screen*).
+- **Settings** — Overlay (viewers' language, moments), Detection, OBS, Twitch extras,
+  Streamer.bot & other tools, and App (panel language, beta updates, Save diagnostics,
+  and **About**).
+- **Advanced** — the full panel: fix the numbers, the game's history check, setup checklist.
+
+Under the menu, **Game · OBS · Twitch** show what Pity Sense is connected to (click for
+details), and a running pull session shows there too.
+
+**In a small window or an OBS dock** Pity Sense uses a compact layout: one column, no side
+menu. The **gear** at the top right opens Settings (the overlay's look and the rest of the
+Overlay screen, plus the panel's language); *Advanced* at its bottom opens the full panel
+with its own tabs (Live · Pull log · Settings) and a *Back* button. Where this guide says
+*Settings → …*, that's the side menu's Settings — in the compact layout, gear → *Advanced*
+→ *Settings*.
+
+## The main screen (Live)
 Everything you need while pulling, at a glance:
 - **Pity** — the big number, out of the banner's hard pity, with a bar that shows where
   soft pity starts, and the 50/50 / Guaranteed tag.
@@ -38,20 +63,42 @@ Everything you need while pulling, at a glance:
 - **Undo last change**, and the full **Pull log**.
 
 When Pity Sense needs an answer (did that 5★ win the 50/50? count that pull?), it asks
-with big one-tap buttons at the bottom; *Ask me later* puts the question away. The gear
-opens **Settings**: the overlay's look, colour, corner and size, the 5★/4★ moments,
-the recap, *Someone else's account*, the panel's language, Twitch, *Test it on stream*,
-and **Advanced** — the full panel: pull log, detection, OBS, Twitch setup, help.
+with big one-tap buttons — at the top of Live in a normal window (a dot on *Live* in the
+menu), as a sheet at the bottom in the compact layout; *Ask me later* puts the question
+away.
+
+**If the tracker doesn't start** (the part of Pity Sense that watches the game), Live says
+so after about 15 seconds, with **Restart** and **Save diagnostics** — even if it never
+showed any numbers. The numbers stay blank (–) until it runs.
+
+## The Overlay screen
+*Overlay* in the side menu (the gear in the compact layout):
+- **Overlay look** — Glass, Minimal or Arcade; **Colour**, **Corner** and **Size**.
+- **5★ and 4★ moments**, **Recap when you finish**, and **Someone else's account**
+  (pulling for a viewer: nothing is counted).
+- In a normal window, a **preview** of the card as your viewers see it — your real
+  numbers, in their language — and whether it's **on your stream now**.
+- **Twitch** (connect or change it) and **Test it on stream** (a pretend pull with your
+  real numbers, for a few seconds).
+
+On Live (normal window), the preview has the three looks right under it, and *Test a
+pull* / *Change look*.
+
+## About, help and the legal texts
+*Settings → App → About* (compact layout: gear → *Advanced* → *Settings*): the version,
+**Get help (Discord)**, this **User guide**, and the **Terms of Use**, **Privacy Policy**
+and **Licences**, which open inside the app (in English; a note says so in other
+languages).
 
 ## Looks
-Three overlay looks, each in your own colour (*Settings → Overlay look / Colour*):
+Three overlay looks, each in your own colour (the Overlay screen: *Overlay look*, *Colour*):
 - **Glass** — a small frosted card.
 - **Minimal** — just the numbers and a tick bar over the game, no card.
 - **Arcade** — a neon frame and pixel type.
 
 **Character and weapon pictures** come from your own screen: when a 5★ (or a 4★, with
 4★ names on) is revealed, Pity Sense keeps a small picture of it by name, on your PC. It
-never downloads game art. Pulls made before Pity Sense saw them show a coloured tile
+never downloads game art, and no character or weapon art comes with it. Pulls made before Pity Sense saw them show a coloured tile
 instead.
 
 ## What the card shows
@@ -74,8 +121,8 @@ the counting.
 retry by itself: in OBS, double-click the Pity Sense source → *Refresh cache of current
 page*. Turn on *Start with Windows* (Pity Sense offers it) so it's always running first.
 
-**Pulling on a viewer's account?** Turn on *Settings → Someone else's account*; Pity Sense
-ignores everything until you turn it off.
+**Pulling on a viewer's account?** Turn on *Someone else's account* on the Overlay screen;
+Pity Sense ignores everything until you turn it off.
 
 ## The 50/50 and guarantees
 Pity Sense can't see a 50/50 you lost before you installed it, so for each banner it asks
@@ -85,26 +132,47 @@ win, or were you guaranteed?"**. Any 5★'s result can be corrected later: *Last
 Change*.
 
 ## Fixing a number
-*Settings → Advanced → Live → Fix the numbers* lets you set the pity, the 50/50, add or remove pulls, and **Undo**
+*Advanced → Fix the numbers* (compact layout: gear → *Advanced*) lets you set the pity, the
+50/50, add or remove pulls, and **Undo**
 takes back the last change. Every change is kept in a log (the Pull log tab) so you can
 always see where a number came from. You can export the whole history as a spreadsheet.
 
 ## Check against the game's own history
-*Live → Fix the numbers → Check with the game's own history…* First open the pull history
+*Advanced → Fix the numbers → Check with the game's own history…* First open the pull history
 in the game (Star Rail: **Warp → Records**; Wuthering Waves: **Convene → History**), any
 banner. Pity Sense then shows, per banner, the game's pity and 50/50 next to its own and
 offers **Use the game's numbers** if they differ (Undo takes it back).
 
-How it works: when you open the history, the game saves the address of that page in one of
-its own files. Pity Sense reads that file and asks for the same records you see in the
-game (the last 6 months) — the way the well-known trackers do, without a script to paste.
-It never touches the game while it runs and never changes a game file; the address is
-used once and never saved or sent anywhere else. "31+" means no 5★ in those 6 months, so
-at least that many. For Wuthering Waves it only reads the in-game browser's own log; if
-the address isn't there, it tells you rather than digging further.
+How it works: when you open the history, the game saves the address of that page (with
+a key that opens your history for about a day) in its own log and cache files. When you
+click *Check*, Pity Sense reads those files to find the address and sends it to the
+game's own official history server — HoYoverse's for Star Rail, Kuro Games' for Wuthering
+Waves — to get the same records you see in the game (the last 6 months), the way the
+well-known trackers do, without a script to paste. The address goes to that server and
+nowhere else, and isn't saved or written to a log. Pity Sense never reads the game's
+memory, never touches the game while it runs and never changes a game file. "31+" means
+no 5★ in those 6 months, so at least that many. For Wuthering Waves it only reads the
+in-game browser's own log; if the address isn't there, it tells you rather than digging
+further.
 
 ## Twitch extras (optional, all off by default)
-Settings → Twitch extras → **Connect Twitch**. Then you can switch on:
+Settings → Twitch extras → **Connect Twitch**. Pity Sense shows a short code:
+1. Click **Open twitch.tv/activate** (it opens in your browser), or go to
+   **twitch.tv/activate** yourself.
+2. Sign in to Twitch if it asks, enter the code (**Copy** puts it on your clipboard; it may
+   already be filled in), then approve Pity Sense.
+3. Pity Sense notices by itself and shows **Connected as @yourname**. The code works for
+   about 30 minutes; if it runs out, click Connect Twitch again for a new one. **Cancel**
+   stops waiting.
+
+Nothing to register on Twitch's developer site, and nothing to set up again if Pity Sense
+moves to another port. Pity Sense keeps you signed in by itself. If you don't use it for
+about a month, or you remove its access on Twitch, it calmly asks you to **Reconnect
+Twitch** (same steps; your settings stay). If you connected an older version with your own
+Client ID, that keeps working until Twitch ends that login; then Pity Sense asks you to
+connect again the new way. **Disconnect** signs Pity Sense out.
+
+Then you can switch on:
 - **Chat commands**: `!pity`, `!luck`, `!5050`, `!bless` (before a pull), `!lucky`.
 - **Chat announcements** of 5★ and session recaps.
 - **Auto Predictions** ("5★ in the next 10?") — needs Affiliate or Partner.
@@ -115,7 +183,8 @@ Settings → Twitch extras → **Connect Twitch**. Then you can switch on:
 session recap and the chat replies in English, Español, Português (Brasil), Français,
 Deutsch, 日本語, 한국어 or 简体中文.
 
-**Your own language** — Settings → App → **Panel language**: everything in this panel,
+**Your own language** — Settings → App → **Panel language** (compact layout: gear →
+**Panel language**): everything in this panel,
 including the tracker's messages, the pull log and error advice, in the same 8 languages.
 *Automatic* (the default) follows your Windows language. Two things stay in English for now:
 the "What's new" notes and the occasional notice sent from the developer.
@@ -145,19 +214,26 @@ New characters, weapons and banners usually arrive without an update at all: Pit
 fetches a small signed "game pack" about once an hour.
 
 ## Privacy — what stays on your PC, what doesn't
-- **Your numbers, pull history and settings** are files in `%APPDATA%\Pity Sense`, with
-  daily backups. Nothing about your pulls is sent anywhere.
+No account, no ads, no analytics. The full [privacy policy](https://github.com/MaleficZenkai/pity-sense-releases/blob/main/PRIVACY.md),
+[terms of use](https://github.com/MaleficZenkai/pity-sense-releases/blob/main/TERMS.md) and
+[third-party licences](https://github.com/MaleficZenkai/pity-sense-releases/blob/main/THIRD-PARTY-NOTICES.txt)
+also come with the app (in `resources\web\legal` inside its install folder).
+- **Your numbers, pull history, pull pictures and settings** are files in
+  `%APPDATA%\Pity Sense`, with daily backups. Nothing about your pulls is sent anywhere.
 - **Pull recordings** (Settings → Detection → *Save a video of each pull*) are off by
   default and stay on your PC.
-- **Sent over the internet:** the update check and the game-pack fetch (GitHub), and
-  Twitch calls if you connected Twitch. Problem reports are opt-in and never include
-  passwords or logins.
-- Your OBS and Twitch passwords are stored encrypted with Windows' per-user encryption.
+- **Sent over the internet:** the update check (GitHub, at start and every 6 hours), the
+  game-pack fetch (GitHub, hourly), Twitch calls if you connected Twitch, and — only when
+  you click *Check* — the game's history address to the game's own official server.
+  Problem reports are switched off in this version: nothing is sent.
+- Your OBS password and Twitch login are stored encrypted with Windows' per-user encryption.
 
 ## Is this safe to use with the games?
 Pity Sense only *looks at* the game window, through Windows' screen capture — the same
-thing OBS does to show your game on stream. It never reads the game's memory or files,
-never sends it input, never changes anything about it, and doesn't attach to it in any way.
+thing OBS does to show your game on stream. It never reads the game's memory, never
+injects anything into it, never sends it input, never changes a game file or setting, and
+doesn't attach to it in any way. The only game files it reads are the game's own log and
+cache files that hold its history link — and only when you click *Check* (see above).
 Nobody can promise what a game's rules will say tomorrow, so use your own judgement; if you
 want certainty, ask the game's support whether capturing the game window is allowed (it's
 what every streamer does).
@@ -166,6 +242,7 @@ what every streamer does).
 The status line at the top says what happened and what to do. If it keeps happening:
 Settings → App → **Save diagnostics** makes a file with Pity Sense's version, settings and
 recent logs (passwords and logins left out) that you can send along with your report.
+Ask for help on the Pity Sense Discord: https://discord.gg/EgxNcPzcWs
 
 Common ones:
 - **"Windows didn't let Pity Sense capture the game"** — restart Pity Sense.
