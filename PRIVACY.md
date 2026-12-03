@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 29 November 2026*
+*Last updated: 1 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -17,9 +17,11 @@ Sense Discord, https://discord.gg/EgxNcPzcWs
 - It connects to the internet only to: **check for updates** and **download game packs**
   (GitHub); talk to **Twitch**, if you connect Twitch; and, **only when you click
   *Check***, send the game's own history link to **the game publisher's official server**.
-- **Problem reports are switched off** in this version: nothing is sent to us.
-- We get information about you only if you **send it to us yourself** (a diagnostics file,
-  a message on Discord).
+- **Report a problem** and **Send feedback** only make a file on your PC. You see everything
+  in it before it's saved, and it reaches us only if you post it in our Discord yourself.
+  Nothing is ever sent automatically, also not after a crash.
+- We get information about you only if you **send it to us yourself** (a report or feedback
+  file, a diagnostics file, a message on Discord).
 - **We don't sell or share your personal information**, and we never will.
 
 ## 1. What Pity Sense keeps on your PC
@@ -36,6 +38,8 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
 | **Logs** (`logs\`): what the app and the detector did, with passwords, tokens and history links cut out | To find problems | Daily logs 14 days; `app.log` rolled over at 2 MB |
 | **Crash dumps** (`Crashpad\`), if the app crashes | To find the cause, if you send one | 10 newest. Never uploaded |
+| **Whether Pity Sense closed normally** (`run.json`), and if it didn't, the time, the version and that run's last log lines (`last-crash.json`) | So the next start can ask whether you want to report it | Until the next start, or until you answer |
+| **Problem reports and feedback you made** (`reports\`): the files described in section 4 | So you can drag them into Discord | 20 newest |
 | **The OBS WebSocket password and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect, or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
 | **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
 | **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
@@ -115,9 +119,10 @@ that website's policies.
 - No telemetry, analytics, tracking, fingerprinting or ads.
 - No accounts and no sign-up.
 - No sending your numbers, pictures, recordings, logs or crash dumps anywhere by
-  themselves. (Problem reports exist in the code, but are switched off and can't be sent in
-  this version. If we ever turn them on, they will be off until you switch them on, and
-  this policy will say exactly what they contain first.)
+  themselves. Report a problem and Send feedback make a file; you decide whether it goes
+  anywhere. (The old automatic problem reports are switched off and can't be sent in this
+  version. If we ever add a way for Pity Sense to send a report for you, it will only send
+  when you click, after showing you the file, and this policy will say so first.)
 - No selling, renting or sharing of personal information, and no use of it for
   advertising.
 
@@ -135,9 +140,43 @@ name is taken out of folder paths. It contains no pictures, videos or crash dump
 log lines can mention recent pulls and numbers. You can open the file and read it before
 you send it.
 
+**Problem reports and feedback.** *Settings → App → Report a problem* (also in the pull
+log's *Something's wrong with this pull*, the tracker's error notes, the tray menu, and the
+question Pity Sense asks after it closed unexpectedly) and *Send feedback* make one file
+on your PC, in the `reports` folder. Before it is saved, Pity Sense shows you every part of
+it and the full text of each text part; when you save it, it opens our Discord's
+#bug-reports (or #feedback) channel and the folder, so you can drag the file in. It reaches
+us only if you do. A problem report contains:
+
+- what you typed (what happened, what you expected) and, if you give it, your Discord name;
+- the version and build of Pity Sense, your Windows version, language and the panel's size;
+- the pull you picked, if any (when it was, the banner, the cards and the pity before and
+  after), and what the tracker was doing (game, banner, capture shape, speed, its health
+  messages and its last few pull-log lines);
+- the same things as a diagnostics file (see above: settings, the update state and the last
+  few hundred lines of the logs);
+- after an unexpected close: when it happened, the version, and that run's last log lines;
+- **only if you tick it**, *the last 3 minutes*: what the tracker read from the game, as
+  numbers (no pictures or sound), and the readings saved with the pull you picked;
+- **only if you tick it**, *screenshots*: a picture of the Pity Sense window and the last
+  picture of your game, plus the pictures saved with the pull you picked. You see each one
+  and can leave any of them out. **They can show whatever was on screen**, for example your
+  game, your in-game name, chat or other windows. Pity Sense blacks out the bottom corners
+  of the game picture, where the games print your UID, but check the pictures yourself.
+
+Feedback contains your rating, what you wrote, your Discord name if you give it, and the
+version, build and language. Before a report or feedback file is saved, passwords, the
+Twitch login, game-history links, anything that looks like a key or token, your Windows user
+name and the folders in your user profile are removed from it. What you post in our Discord's
+#bug-reports and #feedback channels can be seen by everyone who can see those channels: the
+Pity Sense team, its moderators and the other beta testers. If a file shows something you'd
+rather only we saw, send it to us by direct message or email instead.
+
 **Discord and messages.** If you ask for help on our Discord server, Discord's privacy
 policy applies (https://discord.com/privacy). We see your Discord name and what you post or
-send — for example a diagnostics file, a pull video or a screenshot.
+send — for example a report, a diagnostics file, a pull video or a screenshot. Joining our
+Discord (*Get help* or *Join the beta Discord* in About) is up to you; the app only opens
+the invite in your browser.
 
 **How we use it.** Only to help you and to fix and improve Pity Sense. Our lawful basis is
 our legitimate interest in supporting the people who use Pity Sense and making it work
