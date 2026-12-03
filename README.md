@@ -56,7 +56,9 @@ Everything you need while pulling, at a glance:
 - **Pity** — the big number, out of the banner's hard pity, with a bar that shows where
   soft pity starts, and the 50/50 / Guaranteed tag.
 - **Soft pity in · Pulls ready · 5★ in next 10** — how far, how many you can pull with what
-  you have, and your odds.
+  you have, and your odds. Once you're in soft pity, the first one becomes **Next pull**: the
+  chance of a 5★ on that one pull. What each number means and where the odds come from:
+  [How Pity Sense works out your odds](ODDS.md).
 - **Pull session** — *Start* before you pull, *End* after.
 - **Last 10 pulls** and **Recent 5★** — with the character's or weapon's picture once
   Pity Sense has seen it on your screen.
@@ -106,6 +108,10 @@ instead.
   Star Rail character warp, 80 for light cones and for Wuthering Waves).
 - **50/50** — whether your next 5★ is guaranteed to be the featured one.
 - **Pulls available** — read off the game's own currency counters on the banner screen.
+- **Next pull · Next 10** — the chance of a 5★ on your one next pull, and somewhere in your
+  next 10. Once your pulls are enough for a sure 5★ but not a sure featured one, *Next 10*
+  becomes **Featured w/ pulls**: the chance the pulls you have get the featured 5★. 100% only
+  when it's certain (see [How Pity Sense works out your odds](ODDS.md)).
 - **Session** — pulls, 5★ and 4★ since you clicked *Start pull session*; a recap card can
   appear when the session ends.
 - **5★ moments** — a pop-up when a 5★ lands, with the name when Pity Sense could read it.
