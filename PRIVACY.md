@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 1 December 2026*
+*Last updated: 3 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -40,7 +40,7 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Crash dumps** (`Crashpad\`), if the app crashes | To find the cause, if you send one | 10 newest. Never uploaded |
 | **Whether Pity Sense closed normally** (`run.json`), and if it didn't, the time, the version and that run's last log lines (`last-crash.json`) | So the next start can ask whether you want to report it | Until the next start, or until you answer |
 | **Problem reports and feedback you made** (`reports\`): the files described in section 4 | So you can drag them into Discord | 20 newest |
-| **The OBS WebSocket password and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect, or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
+| **The OBS WebSocket password, the Streamlabs Desktop API token (only if you enter one — usually none is needed) and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect (*Forget password*, *Forget token*), or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
 | **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
 | **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
 | The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
@@ -105,6 +105,12 @@ Pity Sense connects to OBS's WebSocket server on your PC (or at the address you 
 the password OBS shows. If you click *Add it for me*, it reads that address and password
 from OBS's own settings file on your PC. Nothing goes over the internet.
 
+### Streamlabs Desktop — on your PC
+If you click *Add it for me* for Streamlabs Desktop, Pity Sense talks to Streamlabs on your
+PC only (its local connection, or `127.0.0.1`), to add or reload its overlay. If Streamlabs
+asks for its API token, you paste it once; it's kept encrypted as described in section 1.
+Nothing goes over the internet.
+
 ### Other programs on your PC
 Pity Sense runs a small server that only this PC can reach (`127.0.0.1`). Your streaming
 app loads the overlay from it, and programs such as Streamer.bot can follow your pity and
@@ -156,8 +162,9 @@ us only if you do. A problem report contains:
 - the same things as a diagnostics file (see above: settings, the update state and the last
   few hundred lines of the logs);
 - after an unexpected close: when it happened, the version, and that run's last log lines;
-- **only if you tick it**, *the last 3 minutes*: what the tracker read from the game, as
-  numbers (no pictures or sound), and the readings saved with the pull you picked;
+- **unless you untick it** (it's ticked when the dialog opens), *the last 3 minutes*: what
+  the tracker read from the game, as numbers only (no pictures or sound), and the readings
+  saved with the pull you picked;
 - **only if you tick it**, *screenshots*: a picture of the Pity Sense window and the last
   picture of your game, plus the pictures saved with the pull you picked. You see each one
   and can leave any of them out. **They can show whatever was on screen**, for example your
