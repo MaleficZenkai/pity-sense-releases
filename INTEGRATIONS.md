@@ -39,6 +39,8 @@ subscriber.
 | `hardPity`, `softPity` | this banner's hard pity and where soft pity starts |
 | `guaranteed` | `true` if the next 5★ is guaranteed featured |
 | `pityUncertain` | how many pulls the pity could be off by (0 = exact) |
+| `pityKnown` | `false` while Pity Sense doesn't know the pity yet (a new user's pulls from before it was installed); `pity` then counts only the pulls it saw (added after 0.6.0-beta.3) |
+| `pityText` | the pity as Pity Sense shows it: `"?"`, `"12+"` (at least), `"40–49"` or `"40"` (added after 0.6.0-beta.3) |
 | `featuredName` | the featured 5★ as read off the banner, or `null` |
 | `pullsAvailable` | pulls the streamer can afford, read off the game's counters, or `null` |
 | `session` | `{ active, pulls, fourStars, fiveStars, won5050, lost5050 }` |
@@ -97,6 +99,37 @@ variables for text sources and chat messages: `~pitySensePity~`, `~pitySenseHard
 `~pitySenseGuaranteed~`, `~pitySenseBanner~`, `~pitySensePullsAvailable~`,
 `~pitySenseLastFiveStar~` and more (the list is at the top of the code). The action finds
 Pity Sense's port by itself, reconnects when Pity Sense restarts, and only listens.
+
+### Streamer.bot chat commands: `!pity` and `!last5` (one paste)
+For streamers whose chat bot is Streamer.bot. Nothing to build by hand: one import code.
+
+1. In Pity Sense: **Settings → Streamer.bot & other tools → Chat commands → Copy the import code**
+   (or take [`streamerbot/PitySense-chat.sb`](streamerbot/PitySense-chat.sb) from this page).
+2. In Streamer.bot: **Import** (top bar) → paste into **Import String** → **Import**.
+
+That adds one action, **Pity Sense chat commands** (group *Pity Sense*), and two commands,
+`!pity` and `!last5`, switched on, 5 s between answers and 20 s per viewer:
+
+- `!pity` → `Character Warp (Honkai: Star Rail): 61/90 pity. Next 5★ is guaranteed featured.`
+  ("about 61/90" when the pity could be a few pulls off; "Soft pity!" once it starts)
+- `!last5` → `Last 5★: Acheron at 74 pity, won the 50/50.`
+
+The action reads `GET http://127.0.0.1:<port>/api/state` (the numbers the overlay already shows;
+nothing private) only when someone types a command, finds Pity Sense's port by itself, and never
+sends anything to Pity Sense. The reply goes to Twitch chat and into `%pitySenseReply%`, so a
+YouTube or Kick message sub-action of your own can send it there too (and tick *YouTube Message*
+under the commands' *Source(s)*). The words are at the top of the C# code (*WORDS*).
+
+Pity Sense's own chat commands (Settings → Twitch → Chat commands) answer `!pity` too: keep one
+of the two on, not both.
+
+**How the import code is made.** `tools/streamerbot-export.js` builds it from
+[`streamerbot/PitySenseChat.cs`](streamerbot/PitySenseChat.cs) in Streamer.bot's own export
+format, read from real Streamer.bot 1.0.x exports: `base64("SBAE" + gzip(JSON))`, export
+version 24; the C# goes in an *Execute C# Code* sub-action (type 99999, the code base64 in
+`byteCode`), triggered by two command triggers (type 401). Its ids are fixed, so importing it
+again replaces it instead of adding a second copy. `node tools/streamerbot-export.js --check`
+(and `tests/streamerbot-chat.test.js`) fail if the code and the import code drift apart.
 
 **Node.js**
 ```js
