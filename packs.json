@@ -6,7 +6,16 @@
       "rev": 2,
       "label": "Honkai: Star Rail",
       "short": "HSR",
-      "windowPattern": "star\\s*rail|honkai[^a-z]*sr\\b|\\bhsr\\b|starrail",
+      "windowPattern": "star\\s*rail|honkai[^a-z]*sr\\b|\\bhsr\\b|starrail|星穹铁道|スターレイル|스타레일",
+      "windowTitles": [
+        "Honkai: Star Rail",
+        "崩坏：星穹铁道",
+        "崩壊：スターレイル",
+        "붕괴: 스타레일"
+      ],
+      "exe": [
+        "StarRail.exe"
+      ],
       "currency": {
         "name": "Stellar Jade",
         "perPull": 160
@@ -29,7 +38,7 @@
           "hard": 90,
           "soft": 74,
           "featuredRate": 0.5,
-          "typicalAvg": 63,
+          "typicalAvg": 62.3,
           "pool": "special",
           "odds": {
             "base": 0.006,
@@ -44,7 +53,7 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": 0.75,
-          "typicalAvg": 56,
+          "typicalAvg": 53.4,
           "pool": "special",
           "odds": {
             "base": 0.008,
@@ -59,7 +68,7 @@
           "hard": 90,
           "soft": 74,
           "featuredRate": null,
-          "typicalAvg": 63,
+          "typicalAvg": 62.3,
           "pool": "regular",
           "odds": {
             "base": 0.006,
@@ -74,7 +83,7 @@
           "hard": 90,
           "soft": 74,
           "featuredRate": 0.5,
-          "typicalAvg": 63,
+          "typicalAvg": 62.3,
           "pool": "special",
           "odds": {
             "base": 0.006,
@@ -89,7 +98,7 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": 0.75,
-          "typicalAvg": 56,
+          "typicalAvg": 53.4,
           "pool": "special",
           "odds": {
             "base": 0.008,
@@ -113,7 +122,16 @@
       "rev": 2,
       "label": "Wuthering Waves",
       "short": "WuWa",
-      "windowPattern": "wuthering|wuwa|client-win64-shipping",
+      "windowPattern": "wuthering|wuwa|client-win64-shipping|鸣潮|鳴潮|명조: 워더링",
+      "windowTitles": [
+        "Wuthering Waves",
+        "鸣潮",
+        "鳴潮",
+        "명조: 워더링 웨이브"
+      ],
+      "exe": [
+        "Client-Win64-Shipping.exe"
+      ],
       "currency": {
         "name": "Astrite",
         "perPull": 160
@@ -133,12 +151,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": 0.5,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "radiant",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "weapon": {
@@ -148,12 +180,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": null,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "forging",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "standard": {
@@ -163,12 +209,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": null,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "lustrous",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "standardweapon": {
@@ -178,12 +238,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": null,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "lustrous",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "reverb": {
@@ -193,12 +267,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": 0.5,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "radiant",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "reverbweapon": {
@@ -208,12 +296,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": null,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "forging",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "collab": {
@@ -223,12 +325,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": 0.5,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "collab",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         },
         "collabweapon": {
@@ -238,12 +354,26 @@
           "hard": 80,
           "soft": 66,
           "featuredRate": null,
-          "typicalAvg": 56,
+          "typicalAvg": 54.1,
           "pool": "collabweapon",
           "odds": {
             "base": 0.008,
             "softStart": 66,
-            "step": 0.053
+            "step": 0.045,
+            "ramp": [
+              [
+                66,
+                0.04
+              ],
+              [
+                71,
+                0.08
+              ],
+              [
+                76,
+                0.1
+              ]
+            ]
           }
         }
       },
@@ -255,5 +385,13 @@
         }
       }
     }
-  ]
+  ],
+  "releases": {
+    "blocked": [
+      {
+        "version": "0.4.0-beta.1",
+        "reason": "No app-update.yml in the build: installed copies couldn't update."
+      }
+    ]
+  }
 }
