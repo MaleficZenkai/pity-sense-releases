@@ -105,6 +105,78 @@
             "softStart": 66,
             "step": 0.07
           }
+        },
+        "departure": {
+          "label": "Departure Warp",
+          "tab": "Departure",
+          "short": "Departure",
+          "hard": 50,
+          "soft": 50,
+          "featuredRate": null,
+          "typicalAvg": 43.3,
+          "pool": "regular",
+          "beginner": true,
+          "costPer10": 8,
+          "tenOnly": true,
+          "limit": 50,
+          "odds": {
+            "base": 0.006,
+            "softStart": 50,
+            "step": 0
+          }
+        }
+      },
+      "historyTypes": {
+        "1": "standard",
+        "2": "departure",
+        "11": "character",
+        "12": "lightcone",
+        "21": "collab",
+        "22": "collabcone"
+      },
+      "bannerNames": {
+        "character": {
+          "en": [
+            "character event warp"
+          ],
+          "zh-Hans": [
+            "角色活动跃迁"
+          ]
+        },
+        "lightcone": {
+          "en": [
+            "light cone event warp"
+          ],
+          "zh-Hans": [
+            "光锥活动跃迁"
+          ]
+        },
+        "standard": {
+          "en": [
+            "stellar warp",
+            "regular warp"
+          ],
+          "zh-Hans": [
+            "群星跃迁"
+          ]
+        },
+        "departure": {
+          "en": [
+            "departure warp"
+          ],
+          "zh-Hans": [
+            "始发跃迁"
+          ]
+        },
+        "collab": {
+          "en": [
+            "collaboration warp !light !cone"
+          ]
+        },
+        "collabcone": {
+          "en": [
+            "light cone collaboration warp"
+          ]
         }
       },
       "names": {
@@ -375,6 +447,114 @@
               ]
             ]
           }
+        },
+        "novice": {
+          "label": "Novice Convene",
+          "tab": "Novice",
+          "short": "Novice",
+          "hard": 50,
+          "soft": 50,
+          "featuredRate": null,
+          "typicalAvg": 41.3,
+          "pool": "lustrous",
+          "beginner": true,
+          "costPer10": 8,
+          "tenOnly": true,
+          "limit": 50,
+          "odds": {
+            "base": 0.008,
+            "softStart": 50,
+            "step": 0
+          }
+        }
+      },
+      "historyTypes": {
+        "1": "character",
+        "2": "weapon",
+        "3": "standard",
+        "4": "standardweapon",
+        "5": "novice",
+        "10": "collab",
+        "11": "collabweapon",
+        "12": "reverb",
+        "13": "reverbweapon"
+      },
+      "bannerNames": {
+        "character": {
+          "en": [
+            "featured resonator convene"
+          ],
+          "zh-Hans": [
+            "角色 精准调谐",
+            "角色 !常驻 !联动 !新手 !新旅 !忆旅"
+          ]
+        },
+        "weapon": {
+          "en": [
+            "featured weapon convene"
+          ],
+          "zh-Hans": [
+            "武器 精准调谐",
+            "武器 !常驻 !联动 !新手 !新旅 !忆旅"
+          ]
+        },
+        "standard": {
+          "en": [
+            "standard resonator convene"
+          ],
+          "zh-Hans": [
+            "角色 常驻",
+            "常驻 !武器"
+          ]
+        },
+        "standardweapon": {
+          "en": [
+            "standard weapon convene"
+          ],
+          "zh-Hans": [
+            "武器 常驻"
+          ]
+        },
+        "novice": {
+          "en": [
+            "novice convene",
+            "beginner convene !choice"
+          ],
+          "zh-Hans": [
+            "新手 !自选"
+          ]
+        },
+        "reverb": {
+          "en": [
+            "reverb resonator convene"
+          ],
+          "zh-Hans": [
+            "角色 忆旅"
+          ]
+        },
+        "reverbweapon": {
+          "en": [
+            "reverb weapon convene"
+          ],
+          "zh-Hans": [
+            "武器 忆旅"
+          ]
+        },
+        "collab": {
+          "en": [
+            "collab resonator convene"
+          ],
+          "zh-Hans": [
+            "角色 联动"
+          ]
+        },
+        "collabweapon": {
+          "en": [
+            "collab weapon convene"
+          ],
+          "zh-Hans": [
+            "武器 联动"
+          ]
         }
       },
       "names": {
