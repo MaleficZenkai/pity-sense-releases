@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Terms of Use
 
-*Last updated: 1 December 2026*
+*Last updated: 3 December 2026*
 
 These terms are the agreement between you and **David Gripman**, the person who makes
 Pity Sense ("we", "us"). They cover the Pity Sense desktop app for Windows, its overlay,
