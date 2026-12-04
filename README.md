@@ -7,28 +7,93 @@ Download the latest `PitySense-Setup-x.y.z.exe` from
 [Releases](https://github.com/MaleficZenkai/pity-sense-releases/releases/latest). Once
 installed, it updates itself.
 
-## Getting started (about a minute)
+## Getting started (about 3 minutes)
 1. **Install and open Pity Sense.** Windows may warn that the publisher is unknown — the
    installer isn't signed yet. Choose *More info → Run anyway*.
 2. **Agree to the Terms.** The first screen links the Terms of Use and the Privacy Policy
    (*Show* opens each inside the app). *I agree* goes on; *Not now — quit* closes Pity
    Sense, and it asks again next time. It asks once more only if the Terms change.
 3. **Follow the four setup screens.** They open by themselves the first time:
-   - **Open your game** — Pity Sense finds it by itself. It only looks at the picture; it
-     never touches the game.
-   - **Put it on your stream** — *OBS: Add it for me* finds OBS on your PC, connects with
-     OBS's own settings and adds the overlay to your scenes. Nothing to type. If OBS's
-     WebSocket server is switched off, the screen shows the one switch to turn on
-     (*Tools → WebSocket Server Settings → Enable WebSocket server*). Streamlabs, Meld or
-     something else: *Copy link* and add it as a Browser source, 1920×1080.
-   - **Where's your pity now?** — let it read your pull history from the game (every
-     banner at once), type it, or *New account*.
+   - **Which game do you stream?** — Star Rail, Wuthering Waves, or both. The one that's
+     running is already picked. Pity Sense only looks at the picture; it never touches the game.
+   - **Put it on your stream** — pick the app you stream with:
+     - **OBS Studio**: *Add it for me* finds OBS on your PC, connects with OBS's own
+       settings and adds the overlay to your scenes. Nothing to type. If OBS's WebSocket
+       server is switched off, the screen shows the three clicks to turn it on (*Tools →
+       WebSocket Server Settings → Enable WebSocket server → OK*) and carries on by itself
+       the moment you do. It asks for a password only if OBS turns one down.
+     - **Streamlabs**: *Add it for me* puts the overlay into your Streamlabs Desktop scenes
+       with one click — open Streamlabs first. Usually that's all; if Streamlabs asks for its
+       API token, the screen shows where to find it (see *Streamlabs and other streaming
+       apps* below). Once it worked, the steps by hand fold away under *Show the steps by
+       hand*.
+     - **Other app** (Twitch Studio, XSplit, Meld, PRISM, vMix…): add a browser source with
+       the link shown, 1920×1080. The screen says **✓ Pity Sense sees your overlay** the
+       moment your app shows it.
+   - **Where's your pity now?** — for each game you picked: *Read* your pull history from
+     the game (every banner at once; *Use these and continue* uses what it found), type it
+     for the banner it names (*Change* picks another), or *New account*. When you type it,
+     it also asks **Is your next 5★ guaranteed?** for the character and light cone banners
+     (*Yes — I lost my last 50/50*, *No, it's a 50/50* or *Not sure*).
    - **You're live-ready** — *Test a pull* sends a pretend pull to your stream to check it.
+     It says whether the overlay is on your stream now, which language your viewers see
+     (*Change*), and has **Start Pity Sense with Windows** ticked (untick it if you'd rather not).
 4. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
    with your game.
 
 You can skip any step (*Skip setup*) and do it later from *Advanced*. Setup is asked only
 once, even if Pity Sense later moves to another port.
+
+## Streamlabs and other streaming apps
+The overlay is a web page your streaming app shows as a **browser source**. It works in any
+app that has one — OBS Studio, Streamlabs Desktop, Twitch Studio, XSplit, Meld, PRISM, vMix —
+at any size: it scales itself to the size of the source, with its corner on the source's
+real edge, so 1280×720 or 3840×2160 look the same as 1920×1080. 1920×1080 (or your canvas
+size) is best.
+
+**Streamlabs Desktop, one click.** Open Streamlabs Desktop, then click *Add it for me*
+(setup's stream step, or *Settings → Streaming app → Set up / fix in Streamlabs*). Pity
+Sense adds a **Pity Sense** browser source to your game scenes, on top and full size, and
+checks that Streamlabs shows it. It talks to Streamlabs on your PC only, and usually needs
+nothing from you. If Streamlabs only lets apps in with its **API token**, Pity Sense asks
+for it once:
+1. In Streamlabs, click the **gear** (Settings) at the bottom left.
+2. Open **Mobile** (**Remote Control** in older versions).
+3. Under **Third Party Connections**, turn on **Allow third party connections**.
+4. Copy the **API Token** and paste it into Pity Sense.
+
+The token is kept encrypted on your PC (*Forget token* removes it). Click *Set up / fix in
+Streamlabs* again any time the overlay goes missing; it fixes the source instead of adding
+a second one.
+
+**Streamlabs Desktop**, by hand (about a minute, once):
+1. In the scene with your game, click **+** above **Sources**.
+2. Choose **Browser Source** → **Add Source**, name it **Pity Sense** → **Add Source**.
+3. Paste the link from Pity Sense (*Put it on your stream → Streamlabs*, or *Overlay →
+   Copy link*) into **URL**.
+4. Set **Width** to **1920** and **Height** to **1080** → **Done**.
+5. Drag **Pity Sense** to the top of your Sources, above the game.
+
+(The menu names here are Streamlabs' English ones; in another language they're in the same
+place.)
+
+**Any other app**: add a **Browser** source (some apps call it *Web page* or *Web
+browser*), paste the link as its address, make it 1920×1080 and put it above your game.
+Setup shows **✓ Pity Sense sees your overlay** as soon as it's up, and the side menu says
+**Stream · Overlay showing**.
+
+**The overlay file — never blank.** A browser source loads its page once. An overlay
+that's already showing finds Pity Sense again by itself when Pity Sense restarts, and Pity
+Sense fixes its own source in OBS Studio and Streamlabs Desktop (if you used *Add it for
+me*). But a plain link added in another app stays blank if that app opened it **before**
+Pity Sense was running (or while Pity Sense had to use another port because something else
+took its usual one) — refresh the source once. To never need that, *Save the overlay file*
+(setup's stream step, Streamlabs or Other app) saves **Pity Sense overlay.html**; add that
+file instead of the link (OBS Studio: tick **Local file** and choose it; Streamlabs and other
+apps: their *Local file* option if they have one, or the file's `file:///` address as the
+URL). It waits for Pity Sense, finds it on whichever of its ports it's using, shows the
+overlay, and finds it again if Pity Sense restarts. It never sends anything anywhere: it
+only looks for Pity Sense on this PC.
 
 ## Finding your way around
 **In a normal-sized window** there's a side menu on the left:
@@ -36,16 +101,20 @@ once, even if Pity Sense later moves to another port.
   overlay beside your pity.
 - **Pull log** — every pull Pity Sense counted, with its pictures, and what it saw.
 - **Overlay** — how the overlay looks on stream (see *The Overlay screen*).
-- **Settings** — Overlay (viewers' language, moments), Detection, OBS, Twitch extras,
-  Streamer.bot & other tools, and App (panel language, beta updates, Save diagnostics,
-  and **About**).
+- **Settings** — Overlay (viewers' language, moments), Detection (including *Game
+  capture*, below), Streaming app (OBS Studio and Streamlabs), Twitch extras,
+  Streamer.bot & other tools, and App (panel language, *Start Pity Sense with Windows*,
+  beta updates, Report a problem, Save diagnostics, and **About**).
 - **Advanced** — the full panel: fix the numbers, the game's history check, setup checklist.
 
-Under the menu, **Game · OBS · Twitch** show what Pity Sense is connected to (click for
-details), and a running pull session shows there too.
+Under the menu, **Game · Stream · Twitch** show what Pity Sense is connected to (click for
+details): *Stream* says **Overlay showing** whenever your overlay is up in any streaming
+app, or *OBS connected*. A running pull session shows there too.
 
 **In a small window or an OBS dock** Pity Sense uses a compact layout: one column, no side
-menu. The **gear** at the top right opens Settings (the overlay's look and the rest of the
+menu. If Pity Sense has several notices for you (a full disk, a taken port…), they fold into
+one line at the top — *3 notices · Show* — so Live stays in view; each one has the button it
+mentions (*Restart*, *Check for updates*). The **gear** at the top right opens Settings (the overlay's look and the rest of the
 Overlay screen, plus the panel's language); *Advanced* at its bottom opens the full panel
 with its own tabs (Live · Pull log · Settings) and a *Back* button. Where this guide says
 *Settings → …*, that's the side menu's Settings — in the compact layout, gear → *Advanced*
@@ -84,7 +153,7 @@ showed any numbers. The numbers stay blank (–) until it runs.
   real numbers, for a few seconds).
 
 On Live (normal window), the preview has the three looks right under it, and *Test a
-pull* / *Change look*.
+pull* / *Customize*.
 
 ## About, help and the legal texts
 *Settings → App → About* (compact layout: gear → *Advanced* → *Settings*): the version,
@@ -118,14 +187,34 @@ instead.
 
 ## Pull sessions
 Click **Start pull session** before you pull and **End pull session** after. Only pulls
-inside a session are counted; anything that looks like a pull outside one is held with a
-*Count it?* question, so a loading screen or a shop can never add to your numbers by
+inside a session are counted, so a loading screen or a shop can never add to your numbers by
 mistake. A session stays open until you end it, so a chat break mid-session never stops
 the counting.
 
-**The overlay is blank after starting OBS?** OBS was opened before Pity Sense and doesn't
-retry by itself: in OBS, double-click the Pity Sense source → *Refresh cache of current
-page*. Turn on *Start with Windows* (Pity Sense offers it) so it's always running first.
+**Forgot to start one?** Nothing is lost. When you open the Warp or Convene screen with no
+session running, Live offers to start one (*On the Warp screen — start a pull session?*;
+*Not now* puts it away for a while). And pulls Pity Sense sees outside a session **wait**
+on Live instead of being counted:
+- One pull: **Count this pull?** — *Count it* or *Ignore*.
+- Several: **21 pulls waiting (2 × 10-pull, 1 single)** — *Count all*, or *Review* to see
+  them one by one (each with its banner and time) and *Count* or *Dismiss* each. *Dismiss
+  all* drops them.
+
+Each one counts on the banner you pulled it on, even if you've opened another banner since,
+5★ and its 50/50 question included. Counting starts a pull session, so Pity Sense asks first
+(**Count these and start a pull session?**). Afterwards a note at the bottom says what was
+counted, with **Undo**: it takes the whole count back in one step — the session too — and
+the pulls wait again.
+
+**The overlay is blank after starting your streaming app?** It was opened before Pity
+Sense, and a plain browser source doesn't retry by itself. With OBS Studio and Streamlabs
+Desktop (after *Add it for me*), Pity Sense repairs it by itself a few seconds after it
+starts.
+Anywhere else: refresh the source once (OBS / Streamlabs: double-click it → *Refresh cache of
+current page*), or use **the overlay file** instead of the link (see *Streamlabs and other
+streaming apps*), which waits for Pity Sense by itself.
+Keep *Start Pity Sense with Windows* on (setup ticks it; Settings → App) so it's always
+running first.
 
 **Pulling on a viewer's account?** Turn on *Someone else's account* on the Overlay screen;
 Pity Sense ignores everything until you turn it off.
@@ -160,6 +249,27 @@ memory, never touches the game while it runs and never changes a game file. "31+
 no 5★ in those 6 months, so at least that many. For Wuthering Waves it only reads the
 in-game browser's own log; if the address isn't there, it tells you rather than digging
 further.
+
+## When Windows won't share the game window (Star Rail through OBS)
+Some games run with higher rights than Windows' capture gets — Honkai: Star Rail often does —
+and then Live says *"Honkai: Star Rail" can't be captured right now*. If OBS Studio is open
+and shows your game (with its WebSocket server on — setup's *Add it for me* sees to that),
+Pity Sense reads the game from OBS's capture instead, by itself: one
+named for the game, else whichever capture shows the Warp or Convene screen (a Game Capture
+on *any fullscreen application*, a Display Capture…). It remembers the one it found, and
+tries the game window again every few minutes.
+
+**Game capture** (*Settings → Detection*, or **Pick the capture** on that note) shows what
+it's doing and lets you choose:
+- **Automatic (recommended)** — finds it by itself, as above.
+- Each of your OBS **Game, Window and Display Captures**, with what kind it is and, when Pity
+  Sense saw it, **Shows the Warp screen** (or Convene). One set up for your other game says
+  **Set up for the other game**; one with nothing in it says **No picture right now**.
+
+The one in use is marked **In use**, with why: *picked by you*, *remembered from before*,
+*named for the game* or *found the Warp screen*. Pick one if Pity Sense chose the wrong
+capture, or ahead of time; *Automatic* hands the choice back. Running Pity Sense as
+administrator (like the game) also works, without OBS.
 
 ## Twitch extras (optional, all off by default)
 Settings → Twitch extras → **Connect Twitch**. Pity Sense shows a short code:
@@ -231,8 +341,15 @@ also come with the app (in `resources\web\legal` inside its install folder).
 - **Sent over the internet:** the update check (GitHub, at start and every 6 hours), the
   game-pack fetch (GitHub, hourly), Twitch calls if you connected Twitch, and — only when
   you click *Check* — the game's history address to the game's own official server.
-  Problem reports are switched off in this version: nothing is sent.
-- Your OBS password and Twitch login are stored encrypted with Windows' per-user encryption.
+- **Report a problem** and **Send feedback** only make a file on your PC. You see every
+  part of it before it's saved (passwords, logins, the game's history link, your Windows
+  user name and folders are taken out). *Include the last 3 minutes* is on by default: what
+  Pity Sense read from the game, as numbers only — no pictures — so the problem can be
+  replayed exactly; untick it if you like. Screenshots are off unless you tick them. The
+  file reaches us only if you drag it into our Discord yourself; nothing is ever sent by
+  itself, also not after a crash.
+- Your OBS password, your Streamlabs API token (only if you entered one) and your Twitch
+  login are stored encrypted with Windows' per-user encryption.
 
 ## Is this safe to use with the games?
 Pity Sense only *looks at* the game window, through Windows' screen capture — the same
@@ -245,21 +362,30 @@ want certainty, ask the game's support whether capturing the game window is allo
 what every streamer does).
 
 ## When something goes wrong
-The status line at the top says what happened and what to do. If it keeps happening:
-Settings → App → **Save diagnostics** makes a file with Pity Sense's version, settings and
-recent logs (passwords and logins left out) that you can send along with your report.
-Ask for help on the Pity Sense Discord: https://discord.gg/EgxNcPzcWs
+The status line at the top says what happened and what to do. If it keeps happening, or a
+pull was counted wrong: **Report a problem** (Settings → App, the pull log's *Something's
+wrong with this pull*, the tray menu, or the button on an error note). Say in a few words
+what happened; Pity Sense adds the last 3 minutes of what it read (numbers only) so we can
+replay exactly what went wrong, shows you everything in the file, saves it, and opens our
+Discord's #bug-reports so you can drag it in. Settings → App → **Save diagnostics** makes a
+file with Pity Sense's version, settings and recent logs (passwords and logins left out) if
+someone asks for one. Ask for help on the Pity Sense Discord: https://discord.gg/EgxNcPzcWs
 
 Common ones:
 - **"Windows didn't let Pity Sense capture the game"** — restart Pity Sense.
-- **"The game can't be captured right now"** — if the game runs as administrator, run Pity
-  Sense as administrator too (or restart the game).
+- **"The game can't be captured right now"** — open OBS Studio with a capture of the game
+  and Pity Sense reads it from there (see *When Windows won't share the game window*; *Pick
+  the capture* on the note), or, if the game runs as administrator, run Pity Sense as
+  administrator too (or restart the game).
 - **"Can't reach OBS"** — start OBS and check *Tools → WebSocket Server Settings → Enable
   WebSocket server*.
 - **"OBS didn't accept the password"** — copy it again from *Show Connect Info*.
-- **Pity Sense counted something that wasn't a pull** — click *Undo*, then tell us: the
-  pull recordings (Settings → Detection) are what make the next version better.
+- **Pity Sense counted something that wasn't a pull** — click *Undo*, then **Report a
+  problem** on that pull in the pull log: its readings are what make the next version better.
+- **The overlay is blank or doesn't move** — see *The overlay is blank after starting your
+  streaming app?* above; the side menu's *Stream* line says whether Pity Sense sees it.
 
 ## Requirements
-Windows 10 or 11 (64-bit), the game in a window or borderless window, OBS 28 or newer for
-the automatic overlay setup. Any screen size and shape, including ultrawide.
+Windows 10 or 11 (64-bit), the game in a window or borderless window, and any streaming
+app with a browser source (OBS 28 or newer for the one-click overlay setup). Any screen size
+and shape, including ultrawide; any browser-source size.
