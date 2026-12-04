@@ -145,15 +145,25 @@ showed any numbers. The numbers stay blank (–) until it runs.
 ## The Overlay screen
 *Overlay* in the side menu (the gear in the compact layout):
 - **Overlay look** — Glass, Minimal or Arcade; **Colour**, **Corner** and **Size**.
-- **5★ and 4★ moments**, **Recap when you finish**, and **Someone else's account**
-  (pulling for a viewer: nothing is counted).
+  Until you pick a corner, the card sits in **each game's best spot**: the top corner that
+  covers least of the game's own buttons (top left in Star Rail, top right in Wuthering
+  Waves). Pick one and it stays there in every game; *Use each game's best spot* goes back.
+- **5★ and 4★ moments** (they land right beside the card, never over the game's own
+  reveal), **Pity label** (a small "Pity" by the number, on by default), **Recap when you
+  finish**, **Someone else's account** (pulling for a viewer: nothing is counted) and
+  **5★ sound** — a short chime when a 5★ lands, off by default, with its own volume and a
+  *Play* button. It plays through your PC's sound, so your stream hears it with your
+  desktop audio.
 - In a normal window, a **preview** of the card as your viewers see it — your real
   numbers, in their language — and whether it's **on your stream now**.
 - **Twitch** (connect or change it) and **Test it on stream** (a pretend pull with your
   real numbers, for a few seconds).
 
 On Live (normal window), the preview has the three looks right under it, and *Test a
-pull* / *Customize*.
+pull* / *Customize*. Hover or focus (Tab) the pity ring to see what the number means: where
+soft pity starts, hard pity and how many pulls are left to it, the game's official 5★ rate
+and what your next 5★ will be (50/50, 75/25 or guaranteed). After an update, a short
+*What's new* note sits at the top of Live until you click *Got it*.
 
 ## About, help and the legal texts
 *Settings → App → About* (compact layout: gear → *Advanced* → *Settings*): the version,
@@ -165,7 +175,8 @@ languages).
 Three overlay looks, each in your own colour (the Overlay screen: *Overlay look*, *Colour*):
 - **Glass** — a small frosted card.
 - **Minimal** — just the numbers and a tick bar over the game, no card.
-- **Arcade** — a neon frame and pixel type.
+- **Arcade** — a neon frame, pixel numbers and bold small words (they stay readable on a
+  720p or phone stream).
 
 **Character and weapon pictures** come from your own screen: when a 5★ (or a 4★, with
 4★ names on) is revealed, Pity Sense keeps a small picture of it by name, on your PC. It
@@ -219,6 +230,20 @@ running first.
 **Pulling on a viewer's account?** Turn on *Someone else's account* on the Overlay screen;
 Pity Sense ignores everything until you turn it off.
 
+## When your pity isn't known yet
+Pity Sense can't see pulls you made before you installed it. Until a banner's pity is known it
+shows **?** instead of a made-up 0 — and **12+** once it has counted 12 pulls there (at least
+that many). It becomes known when you read the game's own history (below), type it under
+*Fix the numbers* (*It's 0* for a brand-new account), or a 5★ is counted on that banner.
+
+## Beginner banners
+A new account's **Departure Warp** (Star Rail) and **Novice Convene** (Wuthering Waves) each
+have their own tab and their own pity: 50 pulls, 10 at a time for 8 passes, a standard 5★
+within those 50 — no 50/50. Pity Sense can't read these banners' names off the screen yet, so
+if one of their 10-pulls is counted on another tab, the self-check spots it (the passes went
+down by 8, not 10 — no other 10-pull costs 8) and moves it to the beginner banner. Undo takes
+that back.
+
 ## The 50/50 and guarantees
 Pity Sense can't see a 50/50 you lost before you installed it, so for each banner it asks
 once (Get set up) whether your next 5★ is guaranteed — or fills it in from the game's own
@@ -249,6 +274,41 @@ memory, never touches the game while it runs and never changes a game file. "31+
 no 5★ in those 6 months, so at least that many. For Wuthering Waves it only reads the
 in-game browser's own log; if the address isn't there, it tells you rather than digging
 further.
+
+Once a check has worked, Pity Sense also uses the game's history **by itself**
+(*historyAuto*, on), always as an offer — it never changes your numbers on its own:
+- **While you were away.** When it starts, it reads the history and offers to add the pulls
+  Pity Sense never counted (made while it was closed, or on your phone): *"20 pulls made while
+  Pity Sense wasn't counting — Add them?"* Each 5★ among them gets its pity and its 50/50 from
+  its name. Nothing is ever counted twice: only pulls newer than the newest one Pity Sense
+  counted itself (lined up with the history by what they were *and* when) — or newer than the
+  history it already used — are offered; when it can't be sure, it offers nothing.
+  The history's link lasts about a day, so if it has run out (or you never set this up) and
+  Pity Sense was closed for a couple of hours, it asks gently instead, once you open the
+  Warp / Convene screen: *"Pulled while Pity Sense was closed?"*
+- **After your stream.** About 30 minutes after a pull session ends (the history takes a
+  while to show new pulls), it checks quietly. If anything differs you'll see *"The game's
+  history differs from Pity Sense"* with *Use the game's numbers* or *Leave it*.
+- **"Also count the pulls from just before?"** Starting a pull session right after pulls
+  were seen with none running asks whether to count those too. And while a pull waits for
+  that answer, Live offers to start a session so the next ones count.
+
+## Pull history files (UIGF, SRGF)
+*Advanced → Fix the numbers*: **Import a pull history file…** reads a file from another
+tracker; **Save the pull history as a file** writes one.
+- **Star Rail:** [UIGF v4](https://uigf.org/en/standards/uigf.html) (v4.0–v4.2, the Star Rail
+  part) and the older [SRGF v1.0](https://uigf.org/en/standards/srgf.html). Saving writes UIGF
+  v4 (it needs your UID, shown top left of the game's menu: Pity Sense never reads it from the
+  game; a file you imported brings it along). SRGF can't hold the collaboration warps.
+- **Wuthering Waves:** there is no shared format yet (UIGF doesn't cover it, and the
+  WuWa trackers don't document one), so Pity Sense writes its own file, using the same fields
+  as the game's record service (`cardPoolType`, `qualityLevel`, `name`, `time`,
+  `resourceId`), and reads it back — as well as a saved answer of that service.
+- Importing **never counts anything twice**: Star Rail warps by their own id, WuWa pulls by
+  banner, time and item. It then shows the file next to Pity Sense's numbers, like the
+  history check, and changes them only if you choose *Use the game's numbers*.
+- A saved file holds every record of the game's history Pity Sense has seen or imported.
+  Pulls it counted that the game's history doesn't show yet aren't in it (it says how many).
 
 ## When Windows won't share the game window (Star Rail through OBS)
 Some games run with higher rights than Windows' capture gets — Honkai: Star Rail often does —
@@ -340,7 +400,8 @@ also come with the app (in `resources\web\legal` inside its install folder).
   default and stay on your PC.
 - **Sent over the internet:** the update check (GitHub, at start and every 6 hours), the
   game-pack fetch (GitHub, hourly), Twitch calls if you connected Twitch, and — only when
-  you click *Check* — the game's history address to the game's own official server.
+  you click *Check* — the game's history address to the game's own official server (once a
+  check has worked, also by itself at start and after a stream; *historyAuto* turns that off).
 - **Report a problem** and **Send feedback** only make a file on your PC. You see every
   part of it before it's saved (passwords, logins, the game's history link, your Windows
   user name and folders are taken out). *Include the last 3 minutes* is on by default: what
