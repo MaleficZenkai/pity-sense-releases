@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 3 December 2026*
+*Last updated: 4 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -33,6 +33,7 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 |---|---|---|
 | **Your numbers**: pity, 50/50 and guarantees, session stats, pulls available, the pull log (the last 40 pulls), settings, learned digit shapes (`store\`) | The tracker's job | Until you delete them; 14 daily backups (`store\backups\`) |
 | **Pull history** (`history\`): a record of every change to your numbers | So every number can be explained, undone and exported | Until you delete it |
+| **Game history records** you read with *Check* or import from a UIGF/SRGF file (each pull's item, banner and time), and the **UID** only if the imported file has one or you type it in for an export | So imports and checks never count a pull twice, and so you can export your history | Until you delete them |
 | **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
 | **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
@@ -43,12 +44,16 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **The OBS WebSocket password, the Streamlabs Desktop API token (only if you enter one — usually none is needed) and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect (*Forget password*, *Forget token*), or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
 | **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
 | **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
+| **The overlay file** (`overlay\Pity Sense overlay.html`), which your streaming app shows | So the overlay keeps working even if Pity Sense starts after your streaming app | Rewritten when it changes |
+| **OBS docks you paired** (*Add as OBS dock*): a scrambled copy (a hash) of each dock's key, at most 4 | So Pity Sense inside OBS stays signed in | 180 days, or until you choose *Remove the OBS docks* |
 | The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
 | Downloaded game packs (`packs.json`), a key that lets a newer start of Pity Sense close the old one (`handover.key`), and the updater's own files (including a random installation number, `.updaterId`, used for staged roll-outs) | Running and updating the app | Replaced as they change |
 
 Pity Sense captures **only the game window you pick** (video only, never your microphone or
-camera). To find the game, it looks at the titles of the windows open on your PC; the list
-isn't saved or sent anywhere. Pictures of the game can show what the game shows — for
+camera). To find the game, it looks at the titles of the windows open on your PC and, when OBS
+is connected, the program names OBS lists for them; to find your streaming app, it looks at
+which programs are running and which streaming apps are installed. None of these lists is
+saved or sent anywhere. Pictures of the game can show what the game shows — for
 example your in-game name or UID — and they stay on your PC like everything else here.
 
 ## 2. What leaves your PC, and when
@@ -162,6 +167,10 @@ us only if you do. A problem report contains:
 - the same things as a diagnostics file (see above: settings, the update state and the last
   few hundred lines of the logs);
 - after an unexpected close: when it happened, the version, and that run's last log lines;
+- checks of your setup: the *PC check* (for example whether OBS is installed and its version,
+  free disk space, graphics acceleration), the capture's health (its size, speed, freezes and
+  restarts, no pictures), which streaming app, scene and source show the overlay and how it is
+  placed, and, if you add it, your answers to the beta testers' *Verify on a real PC* list;
 - **unless you untick it** (it's ticked when the dialog opens), *the last 3 minutes*: what
   the tracker read from the game, as numbers only (no pictures or sound), and the readings
   saved with the pull you picked;
