@@ -20,6 +20,10 @@ Every event has `v`, `type` and `at` (ISO 8601 time, local clock). Every event t
 `game` also has `gameName` (e.g. `"Honkai: Star Rail"`), and every event that has `banner`
 also has `bannerName` (e.g. `"Character Warp"`) — the names an alert would show.
 
+While the streamer has frozen or hidden the stream card, every event also has `viewers`
+(`"frozen"` or `"hidden"`; absent: viewers see the live card). An alert should stay quiet then:
+Pity Sense itself tells viewers nothing new (docs/LIVE-CONTROL.md, "What viewers get").
+
 ## Events
 
 ### `hello`
@@ -47,6 +51,7 @@ subscriber.
 | `lifetime` | `{ pulls, fiveStars, won5050, lost5050 }` |
 | `lastFiveStar` | `{ name, pity, outcome, at }` or `null` |
 | `paused` | `true` while "pulling on someone else's account" is ticked |
+| `viewers` | `"frozen"` / `"hidden"` while the streamer holds the live numbers back from viewers, else `null` (the `!pity` paste then answers "The live numbers are paused on stream for now.") |
 
 ### `session_start`
 `game`, `banner`.
