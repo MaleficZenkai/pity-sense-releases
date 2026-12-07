@@ -21,6 +21,116 @@
         "perPull": 160
       },
       "pullScreen": "Warp",
+      "layout": {
+        "ui": [
+          {
+            "x": 45,
+            "y": 37,
+            "w": 300,
+            "h": 61,
+            "weight": 1,
+            "what": "Warp · the banner's name"
+          },
+          {
+            "x": 0,
+            "y": 168,
+            "w": 198,
+            "h": 567,
+            "weight": 1,
+            "what": "banner tabs"
+          },
+          {
+            "x": 333,
+            "y": 172,
+            "w": 246,
+            "h": 38,
+            "weight": 1,
+            "what": "banner type"
+          },
+          {
+            "x": 345,
+            "y": 158,
+            "w": 413,
+            "h": 817,
+            "weight": 1,
+            "what": "banner details"
+          },
+          {
+            "x": 1462,
+            "y": 45,
+            "w": 316,
+            "h": 42,
+            "weight": 2,
+            "what": "passes and Stellar Jade"
+          },
+          {
+            "x": 1838,
+            "y": 45,
+            "w": 52,
+            "h": 45,
+            "weight": 0.5,
+            "what": "close"
+          },
+          {
+            "x": 1568,
+            "y": 240,
+            "w": 217,
+            "h": 42,
+            "weight": 0.5,
+            "what": "Celestial Invitation"
+          },
+          {
+            "x": 918,
+            "y": 652,
+            "w": 132,
+            "h": 65,
+            "weight": 2,
+            "what": "the featured 5★"
+          },
+          {
+            "x": 52,
+            "y": 900,
+            "w": 110,
+            "h": 120,
+            "weight": 0.5,
+            "what": "Exchange"
+          },
+          {
+            "x": 337,
+            "y": 965,
+            "w": 453,
+            "h": 50,
+            "weight": 1,
+            "what": "View Details · Character Trial"
+          },
+          {
+            "x": 1158,
+            "y": 955,
+            "w": 630,
+            "h": 60,
+            "weight": 3,
+            "what": "Warp ×1 · Warp ×10"
+          }
+        ],
+        "reveal": [
+          {
+            "x": 195,
+            "y": 450,
+            "w": 735,
+            "h": 255,
+            "weight": 3,
+            "what": "the 5★'s name, stars and path"
+          },
+          {
+            "x": 640,
+            "y": 250,
+            "w": 640,
+            "h": 580,
+            "weight": 1,
+            "what": "the middle of the splash art"
+          }
+        ]
+      },
       "detector": {
         "profile": "star-rows",
         "falseStartTimeout": 30,
@@ -209,6 +319,140 @@
         "perPull": 160
       },
       "pullScreen": "Convene",
+      "layout": {
+        "ui": [
+          {
+            "x": 40,
+            "y": 45,
+            "w": 190,
+            "h": 50,
+            "weight": 1,
+            "what": "Convene"
+          },
+          {
+            "x": 112,
+            "y": 140,
+            "w": 256,
+            "h": 85,
+            "weight": 1,
+            "what": "the open banner's tab"
+          },
+          {
+            "x": 112,
+            "y": 140,
+            "w": 256,
+            "h": 880,
+            "weight": 1,
+            "what": "banner tabs"
+          },
+          {
+            "x": 630,
+            "y": 40,
+            "w": 305,
+            "h": 50,
+            "weight": 1,
+            "what": "Astrite"
+          },
+          {
+            "x": 980,
+            "y": 40,
+            "w": 305,
+            "h": 50,
+            "weight": 1,
+            "what": "Lustrous Tide"
+          },
+          {
+            "x": 1330,
+            "y": 40,
+            "w": 305,
+            "h": 50,
+            "weight": 2,
+            "what": "Radiant Tide"
+          },
+          {
+            "x": 1685,
+            "y": 40,
+            "w": 150,
+            "h": 50,
+            "weight": 0.5,
+            "what": "settings · close"
+          },
+          {
+            "x": 428,
+            "y": 170,
+            "w": 517,
+            "h": 95,
+            "weight": 2,
+            "what": "the banner's name"
+          },
+          {
+            "x": 428,
+            "y": 300,
+            "w": 432,
+            "h": 215,
+            "weight": 1,
+            "what": "banner details"
+          },
+          {
+            "x": 428,
+            "y": 765,
+            "w": 327,
+            "h": 135,
+            "weight": 1,
+            "what": "4★ rate up"
+          },
+          {
+            "x": 436,
+            "y": 970,
+            "w": 334,
+            "h": 50,
+            "weight": 0.5,
+            "what": "shop · history · details"
+          },
+          {
+            "x": 1455,
+            "y": 630,
+            "w": 285,
+            "h": 80,
+            "weight": 2,
+            "what": "the featured 5★"
+          },
+          {
+            "x": 1512,
+            "y": 732,
+            "w": 178,
+            "h": 43,
+            "weight": 0.5,
+            "what": "Proceed to Trial"
+          },
+          {
+            "x": 1145,
+            "y": 965,
+            "w": 690,
+            "h": 63,
+            "weight": 3,
+            "what": "Convene ×1 · Convene ×10"
+          }
+        ],
+        "reveal": [
+          {
+            "x": 165,
+            "y": 405,
+            "w": 735,
+            "h": 275,
+            "weight": 3,
+            "what": "the 5★'s name and stars"
+          },
+          {
+            "x": 640,
+            "y": 250,
+            "w": 640,
+            "h": 580,
+            "weight": 1,
+            "what": "the middle of the splash art"
+          }
+        ]
+      },
       "detector": {
         "profile": "grid-results",
         "falseStartTimeout": 12,
