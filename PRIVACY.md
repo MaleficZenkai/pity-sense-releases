@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 4 December 2026*
+*Last updated: 7 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -34,6 +34,10 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Your numbers**: pity, 50/50 and guarantees, session stats, pulls available, the pull log (the last 40 pulls), settings, learned digit shapes (`store\`) | The tracker's job | Until you delete them; 14 daily backups (`store\backups\`) |
 | **Pull history** (`history\`): a record of every change to your numbers | So every number can be explained, undone and exported | Until you delete it |
 | **Game history records** you read with *Check* or import from a UIGF/SRGF file (each pull's item, banner and time), and the **UID** only if the imported file has one or you type it in for an export | So imports and checks never count a pull twice, and so you can export your history | Until you delete them |
+| **Account profiles** (for example *Main* and *Alt*, per game): each profile's own numbers and game history records, and the profile name you type. Each profile is tied to its game account by a **scrambled tag** (a salted hash) of the account's player ID from the game's history; the ID itself is never kept for this, and the salt is a random number made on your PC (`accountSalt` in `app-settings.json`), so the tag means nothing anywhere else | So each account's pulls stay in its own profile and another account's history is never mixed in | Until you delete the profile |
+| **Learned server clocks** (Wuthering Waves): for each game server, its time zone and when it was last confirmed, worked out from your own pulls | So pulls from the game's history line up with the pulls you watched | With your numbers |
+| **Your streaming scene's layout**, if you use the overlay's camera and game placement: the canvas size, where your camera and the game sit as fractions of it, and the camera source's name (for example "Webcam"), read from OBS Studio or Streamlabs Desktop (never changed there) | So the overlay card stays clear of your camera and the vertical layout fits your scene | With your settings |
+| **Keyboard shortcuts**: whether they are on and which keys you chose for each action (`hotkeys` in `app-settings.json`), and the *hide* and *freeze* state, if you left either on | So the shortcuts and the stream controls work, and still hold after a restart | Until you change or delete them |
 | **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
 | **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
@@ -55,6 +59,14 @@ is connected, the program names OBS lists for them; to find your streaming app, 
 which programs are running and which streaming apps are installed. None of these lists is
 saved or sent anywhere. Pictures of the game can show what the game shows — for
 example your in-game name or UID — and they stay on your PC like everything else here.
+
+The Overlay page's preview of your scene is one small picture of your game capture that OBS Studio
+hands to the panel when the page opens or when you ask (never while you stream or record). It is
+only drawn on the panel's screen: it isn't saved, sent anywhere or written to the logs. The
+5★ Windows notification and the keyboard shortcuts use only Pity Sense's own numbers; the
+notification asks Windows whether notifications are allowed right now and shows nothing more
+than "5★ at 75 — won the 50/50?" with its buttons, and nothing about it is stored. The shortcuts
+react only to their own keys while they are on, and never record what you type.
 
 ## 2. What leaves your PC, and when
 
