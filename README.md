@@ -202,6 +202,13 @@ inside a session are counted, so a loading screen or a shop can never add to you
 mistake. A session stays open until you end it, so a chat break mid-session never stops
 the counting.
 
+**The recap.** *Recap* on Live's session row opens the session's story: the pulls (and what
+they're worth in Stellar Jade or Astrite), every 5★ on its own pity bar with its 50/50, how lucky
+that was against the game's odds, and the 50/50 record. A 5★ still waiting for its 50/50 answer
+shows as *pending* until you answer, even after the session ended. *Show on stream* plays the
+same card for viewers (it also plays by itself when a session ends, unless *Recap when you
+finish* is off).
+
 **Forgot to start one?** Nothing is lost. When you open the Warp or Convene screen with no
 session running, Live offers to start one (*On the Warp screen — start a pull session?*;
 *Not now* puts it away for a while). And pulls Pity Sense sees outside a session **wait**
