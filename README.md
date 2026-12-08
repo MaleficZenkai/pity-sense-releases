@@ -100,6 +100,8 @@ only looks for Pity Sense on this PC.
 - **Live** — everything you need while pulling (below), with a live preview of your
   overlay beside your pity.
 - **Pull log** — every pull Pity Sense counted, with its pictures, and what it saw.
+- **My 5★s** — every 5★ Pity Sense knows, newest first, with the pity it took and its 50/50.
+  Under the list is a link for a Just Chatting or BRB scene: your newest 5★s on stream.
 - **Overlay** — how the overlay looks on stream (see *The Overlay screen*).
 - **Settings** — Overlay (viewers' language, moments), Detection (including *Game
   capture*, below), Streaming app (OBS Studio and Streamlabs), Twitch extras,
@@ -264,6 +266,25 @@ Change*.
 takes back the last change. Every change is kept in a log (the Pull log tab) so you can
 always see where a number came from. You can export the whole history as a spreadsheet.
 
+## Putting back an earlier day
+
+Settings → App → **See earlier days**. Pity Sense keeps a copy of your numbers for each of the
+last 14 days it ran. Each copy shows your pity then and now. **Use this day** puts it back, after
+keeping a copy of what you have now; **Undo** takes it back. Pulls you made since that day are then
+offered from the game's own history, if you've set that up. A copy made while another account
+profile was in use is only for that profile.
+
+## Moving to a new PC
+
+1. On the old PC: Settings → App → **Save a moving file**. It holds your numbers, pull history,
+   profiles and settings. It never holds your Twitch login, your OBS password, your game UID or the
+   link to the game's history.
+2. Copy the file to the new PC, and there choose Settings → App → **Open a moving file**. You see
+   what's in it before anything changes.
+3. **Replace with this**. What was on that PC is kept first: **Undo**, or *Put everything back* in
+   Earlier days, brings it back.
+4. Connect Twitch and your streaming app again, and check the game's history once.
+
 ## Check against the game's own history
 *Advanced → Fix the numbers → Check with the game's own history…* First open the pull history
 in the game (Star Rail: **Warp → Records**; Wuthering Waves: **Convene → History**), any
@@ -356,10 +377,38 @@ Client ID, that keeps working until Twitch ends that login; then Pity Sense asks
 connect again the new way. **Disconnect** signs Pity Sense out.
 
 Then you can switch on:
-- **Chat commands**: `!pity`, `!luck`, `!5050`, `!bless` (before a pull), `!lucky`.
+- **Chat commands**: `!pity`, `!odds` (the official rates), `!luck`, `!5050`, `!goal`,
+  `!guess N` and `!guesses`, `!bless` (before a pull), `!lucky`, `!pitysense` (the list).
 - **Chat announcements** of 5★ and session recaps.
 - **Auto Predictions** ("5★ in the next 10?") — needs Affiliate or Partner.
 - **Auto clips** of 5★ moments (only while live).
+
+### Chat
+Settings → **Chat** (no Affiliate needed for any of it):
+- **Chat as**: replies come from your own account, or sign in a **bot account** with the same
+  short code (do it in a private window, signed in to Twitch as the bot). Make the bot a mod
+  in your channel (`/mod botname`) so slow mode never holds its replies. If Twitch ends the
+  bot's login, chat speaks as you until you sign it in again.
+- **Guess the pity**: viewers type `!guess 74` — the pull the next 5★ lands on. One guess each
+  per round; when the 5★ lands, the closest wins (a tie: the one who guessed first), shown on
+  the card for a few seconds and said in chat. `!guesses` shows the leaderboard. A round opens
+  with each pull session (you can switch that off) or with **Open a round**; mods can type
+  `!guess open`, `!guess close` or `!guess reset`. A 10-pull whose order wasn't seen has no
+  exact pity, so that round has no winner.
+- **Goal**: what you're pulling for, e.g. "Pearl E1 + light cone" (2 featured characters and
+  1 featured light cone or weapon; a lost 50/50 doesn't count) or a number of pulls to save.
+  The card shows the progress, `!goal` says it in chat, and reaching it gets its own moment.
+- **The luck score** (optional, on the card): how soon this session's 5★ came, against the
+  typical pity (an estimate: docs/ODDS.md).
+- **Commands**: each one on or off, renamed (if Nightbot or Fossabot already answers `!pity`),
+  how often it answers, and "Only live". Each shows the reply it would give right now.
+  Whatever you set, viewers get at most 10 replies in 30 seconds, so chat can't be flooded.
+- **For your mods**: what they can do from chat (`!won` / `!lost`, `!setpity 42`,
+  `!setpulls 160`, `!undopull`, `!session`), ready to paste in Discord. Every change a mod
+  makes shows on Live and in the pull log with their name ("@Mia set pity to 42"), and
+  **Undo** takes back exactly that change: pulls made since stay counted. When a 5★'s 50/50
+  can't be told from its name, chat asks: "Mods: !won / !lost" (a reply to that line works too).
+  One 5★ is asked about at a time, so two mods answering together never settle the next one.
 
 ## Languages
 **Your viewers' language** — Settings → Overlay → **Viewers' language**: the overlay, the
@@ -424,7 +473,7 @@ Pity Sense only *looks at* the game window, through Windows' screen capture — 
 thing OBS does to show your game on stream. It never reads the game's memory, never
 injects anything into it, never sends it input, never changes a game file or setting, and
 doesn't attach to it in any way. The only game files it reads are the game's own log and
-cache files that hold its history link — and only when you click *Check* (see above).
+cache files that hold its history link — and only once you have clicked *Check* (see above).
 Nobody can promise what a game's rules will say tomorrow, so use your own judgement; if you
 want certainty, ask the game's support whether capturing the game window is allowed (it's
 what every streamer does).
