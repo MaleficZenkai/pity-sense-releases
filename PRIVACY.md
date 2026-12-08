@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 7 December 2026*
+*Last updated: 8 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -15,8 +15,9 @@ Sense Discord, https://discord.gg/EgxNcPzcWs
 - Pity Sense has **no accounts, no telemetry, no analytics and no ads**.
 - **Everything it keeps is on your PC**, in `%APPDATA%\Pity Sense`. We don't receive it.
 - It connects to the internet only to: **check for updates** and **download game packs**
-  (GitHub); talk to **Twitch**, if you connect Twitch; and, **only when you click
-  *Check***, send the game's own history link to **the game publisher's official server**.
+  (GitHub); talk to **Twitch**, if you connect Twitch; and, **once you have clicked *Check***
+  for a game, send that game's own history link to **the game publisher's official server**
+  (when you click, and by itself at start and after a pull session).
 - **Report a problem** and **Send feedback** only make a file on your PC. You see everything
   in it before it's saved, and it reaches us only if you post it in our Discord yourself.
   Nothing is ever sent automatically, also not after a crash.
@@ -38,6 +39,9 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Learned server clocks** (Wuthering Waves): for each game server, its time zone and when it was last confirmed, worked out from your own pulls | So pulls from the game's history line up with the pulls you watched | With your numbers |
 | **Your streaming scene's layout**, if you use the overlay's camera and game placement: the canvas size, where your camera and the game sit as fractions of it, and the camera source's name (for example "Webcam"), read from OBS Studio or Streamlabs Desktop (never changed there) | So the overlay card stays clear of your camera and the vertical layout fits your scene | With your settings |
 | **Keyboard shortcuts**: whether they are on and which keys you chose for each action (`hotkeys` in `app-settings.json`), and the *hide* and *freeze* state, if you left either on | So the shortcuts and the stream controls work, and still hold after a restart | Until you change or delete them |
+| **Which of your newest pulls are already counted**, per banner (their order, rarity and time) | So pulls from the game's history go in at the right place and never twice | With your numbers |
+| **Restore points** (`store\restore-points\`): a full copy of your numbers and settings, made before you put back an earlier day or move in another PC's numbers | So *Undo* can bring everything back | The last 5 restores and 3 moves |
+| **Scenes you chose for the overlay**: the names of your OBS Studio or Streamlabs Desktop scenes you ticked or unticked (`overlayScenes` in `app-settings.json`) | So the overlay and its warnings follow your choice | Until you change or delete them |
 | **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
 | **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
@@ -47,14 +51,21 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Problem reports and feedback you made** (`reports\`): the files described in section 4 | So you can drag them into Discord | 20 newest |
 | **The OBS WebSocket password, the Streamlabs Desktop API token (only if you enter one — usually none is needed) and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect (*Forget password*, *Forget token*), or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
 | **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
+| **Guess the pity, your goal and your mods' changes**, if you turn chat commands on: the Twitch names of viewers who guess and win, their guesses and wins (the leaderboard and the last 60 wins), your goal, and the names of mods who changed a number with what they changed (the last 50) | The chat game, the leaderboard, and *Undo* for mods' changes | Until you reset or delete them; also in the daily backups |
+| **A bot account's Twitch login**, only if you connect one so chat replies come from it: its name and ID, and its tokens, encrypted like your own login | To speak in your chat as that account | Until you disconnect it or Twitch |
 | **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
 | **The overlay file** (`overlay\Pity Sense overlay.html`), which your streaming app shows | So the overlay keeps working even if Pity Sense starts after your streaming app | Rewritten when it changes |
 | **OBS docks you paired** (*Add as OBS dock*): a scrambled copy (a hash) of each dock's key, at most 4 | So Pity Sense inside OBS stays signed in | 180 days, or until you choose *Remove the OBS docks* |
 | The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
 | Downloaded game packs (`packs.json`), a key that lets a newer start of Pity Sense close the old one (`handover.key`), and the updater's own files (including a random installation number, `.updaterId`, used for staged roll-outs) | Running and updating the app | Replaced as they change |
 
+**Moving to a new PC.** If you click to save a moving file, Pity Sense puts your numbers, pull
+history, settings, 5★ pictures, the goal and the Guess the pity leaderboard (viewers' Twitch
+names) into one file, where you choose. It never contains logins, passwords, tokens, history
+links or your UID. It isn't encrypted, and it goes nowhere unless you copy it yourself.
+
 Pity Sense captures **only the game window you pick** (video only, never your microphone or
-camera). To find the game, it looks at the titles of the windows open on your PC and, when OBS
+camera), or the OBS capture or capture card that shows the game. To find the game, it looks at the titles of the windows open on your PC and, when OBS
 is connected, the program names OBS lists for them; to find your streaming app, it looks at
 which programs are running and which streaming apps are installed. None of these lists is
 saved or sent anywhere. Pictures of the game can show what the game shows — for
@@ -82,7 +93,9 @@ GitHub's privacy statement applies.
 ### Game packs — GitHub
 About once an hour, Pity Sense downloads a small signed file of game data (new
 characters, banners and screen labels) from `raw.githubusercontent.com`. GitHub receives
-your IP address and standard technical details; nothing else is sent.
+your IP address and standard technical details; nothing else is sent. Pity Sense compares
+your PC's clock with the time in GitHub's answers, to tell you if it's wrong; that sends
+nothing more.
 
 ### Twitch — only if you connect it
 If you click *Connect Twitch*, Pity Sense asks Twitch (`id.twitch.tv`) for a short code,
@@ -91,14 +104,19 @@ to Twitch (`id.twitch.tv`, `api.twitch.tv`, `irc-ws.chat.twitch.tv`) using your 
 tokens: to check the login (about once an hour) and renew it before it runs out, read your channel's chat and post messages (for the chat
 commands and announcements you switch on), and to start and end Predictions and make clips
 (if you switch those on). Chat messages are read only to spot commands; they aren't saved,
-except the viewer names in section 1. Disconnecting stops all of it; you can also remove
+except the names, guesses and changes in section 1. If you connect a **bot account**, the same
+is done with its login, only to check and renew it and to post messages in your chat. If you
+set a command to *Only live*, Pity Sense also asks Twitch whether you are live, every 2 minutes
+(more often for a few minutes after your stream starts). Disconnecting stops all of it; you can also remove
 Pity Sense's access at https://www.twitch.tv/settings/connections. Twitch's privacy notice
 applies.
 
-### The game's own history — only when you click *Check*
+### The game's own history — once you have clicked *Check*
 When you open the pull history inside the game, the game saves that page's address (the
 "history link") in its own log or cache files. The link includes a key, made by the game,
-that opens **your** pull history for about a day. When you click *Check*, Pity Sense:
+that opens **your** pull history for about a day. When you click *Check*, and from then on by
+itself for that game (when Pity Sense starts, and about 30 minutes after a pull session, to see
+whether pulls are missing), Pity Sense:
 
 1. reads those files of the game to find the link (Honkai: Star Rail: `Player.log` and the
    in-game browser's cache; Wuthering Waves: the in-game browser's `debug.log`, found
@@ -113,20 +131,28 @@ that opens **your** pull history for about a day. When you click *Check*, Pity S
    and shows them next to Pity Sense's own numbers.
 
 The link is **never saved, never written to a log and never sent anywhere else**, and the
-records aren't kept — only the numbers you choose to use. The publisher learns that your
+records that come back are kept only on your PC (section 1). Your numbers change only when you
+say so. The publisher learns that your
 history was requested, as it does when you open it in the game; the publisher's own
 privacy policy applies (you can find it in the game's settings or on its website).
 
 ### OBS — on your PC
 Pity Sense connects to OBS's WebSocket server on your PC (or at the address you type), with
 the password OBS shows. If you click *Add it for me*, it reads that address and password
-from OBS's own settings file on your PC. Nothing goes over the internet.
+from OBS's own settings file on your PC. While Pity Sense runs, it also follows OBS this way
+(with the login you saved, or the one in OBS's settings file): which scene is on and whether you
+are streaming, to warn you when the overlay is missing. It changes your scenes only when you
+click. Nothing goes over the internet.
 
 ### Streamlabs Desktop — on your PC
 If you click *Add it for me* for Streamlabs Desktop, Pity Sense talks to Streamlabs on your
 PC only (its local connection, or `127.0.0.1`), to add or reload its overlay. If Streamlabs
-asks for its API token, you paste it once; it's kept encrypted as described in section 1.
-Nothing goes over the internet.
+asks for its API token, you paste it once; it's kept encrypted as described in section 1. It
+follows the scene and whether you are streaming, as with OBS. Nothing goes over the internet.
+
+### Meld Studio — on your PC
+If Meld Studio is running, Pity Sense talks to it on your PC only (`127.0.0.1`): to see whether
+you are streaming and, when you click, to help place the overlay. Nothing goes over the internet.
 
 ### Other programs on your PC
 Pity Sense runs a small server that only this PC can reach (`127.0.0.1`). Your streaming
@@ -178,6 +204,8 @@ us only if you do. A problem report contains:
   messages and its last few pull-log lines);
 - the same things as a diagnostics file (see above: settings, the update state and the last
   few hundred lines of the logs);
+- a short timeline of when the tracker worked, stopped, or the PC slept, and whether the PC's
+  clock is right;
 - after an unexpected close: when it happened, the version, and that run's last log lines;
 - checks of your setup: the *PC check* (for example whether OBS is installed and its version,
   free disk space, graphics acceleration), the capture's health (its size, speed, freezes and
@@ -220,7 +248,7 @@ law requires.
   reinstall can carry on.
 - **Stop Twitch**: *Disconnect* in the app, and remove access at
   https://www.twitch.tv/settings/connections.
-- **Never send the history link**: don't click *Check*.
+- **Never send the history link**: don't click *Check*. Until you do, it's never sent.
 - **Update checks** can't be switched off in this version: they keep Pity Sense safe and
   working with game updates.
 
