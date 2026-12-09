@@ -27,7 +27,7 @@ installed, it updates itself.
        API token, the screen shows where to find it (see *Streamlabs and other streaming
        apps* below). Once it worked, the steps by hand fold away under *Show the steps by
        hand*.
-     - **Other app** (Twitch Studio, XSplit, Meld, PRISM, vMix…): add a browser source with
+     - **Other app** (XSplit, Meld, PRISM, vMix…): add a browser source with
        the link shown, 1920×1080. The screen says **✓ Pity Sense sees your overlay** the
        moment your app shows it.
    - **Where's your pity now?** — for each game you picked: *Read* your pull history from
@@ -46,7 +46,7 @@ once, even if Pity Sense later moves to another port.
 
 ## Streamlabs and other streaming apps
 The overlay is a web page your streaming app shows as a **browser source**. It works in any
-app that has one — OBS Studio, Streamlabs Desktop, Twitch Studio, XSplit, Meld, PRISM, vMix —
+app that has one — OBS Studio, Streamlabs Desktop, XSplit, Meld, PRISM, vMix —
 at any size: it scales itself to the size of the source, with its corner on the source's
 real edge, so 1280×720 or 3840×2160 look the same as 1920×1080. 1920×1080 (or your canvas
 size) is best.
@@ -239,6 +239,23 @@ running first.
 **Pulling on a viewer's account?** Turn on *Someone else's account* on the Overlay screen;
 Pity Sense ignores everything until you turn it off.
 
+### A picture to post
+
+- **Session recap:** open *Recap* on Live and click **Share image**. Pick *Wide* (1200 × 675) or *Tall* (1080 × 1920), then **Save image** or **Copy image**. What you see is the file you get.
+- **Gacha Wrapped:** *My 5★s → Make my Wrapped* turns a month or a year into one picture: your pulls, 5★s, luckiest 5★ and 50/50 record. It only counts what Pity Sense knows. If it started counting inside that month or year, the picture says since when. A 50/50 still waiting for its answer shows as pending.
+
+The pictures are made on your PC. Nothing is uploaded, and there's no game art, account or UID on them. A name only goes on if you switch it on and type one.
+
+### A short of every 5★
+
+*Settings → 5★ clips* (off by default) makes a vertical clip of 20–30 seconds with your 5★ card on it. It uses your streaming app's **replay buffer**, so you need OBS Studio or Streamlabs Desktop on the same PC.
+
+1. Switch it on and pick a folder.
+2. If OBS's replay buffer is off, **Turn on the replay buffer for me** lists exactly what would change in OBS. Nothing changes until you click *Change it in OBS*, and *Put OBS back as it was* undoes it. OBS has to be closed and opened once afterwards. It can't be changed while OBS is streaming or recording.
+3. When a 5★ lands, your streaming app saves the last minute. The clip is made after your stream and pull session are over, one at a time, so it never costs you frames. If Pity Sense asks which banner a pull was on, its clip waits for your answer; ignore the pull and there's no clip. A clip that can't be made says why in the list.
+
+Everything on your stream is in the clip: the game, your voice, your camera, chat, alerts and music. Watch it before you post it. Pity Sense never uploads clips, and never changes or deletes your own replay files (you can delete those yourself).
+
 ## When your pity isn't known yet
 Pity Sense can't see pulls you made before you installed it. Until a banner's pity is known it
 shows **?** instead of a made-up 0 — and **12+** once it has counted 12 pulls there (at least
@@ -260,6 +277,29 @@ history. Until it knows, a featured 5★ isn't called a win: the panel asks **"a
 win, or were you guaranteed?"**. Any 5★'s result can be corrected later: *Last 5★ →
 Change*.
 
+## Genshin Impact
+Genshin Impact is new in Pity Sense. Your history, the odds, the overlay, chat and the recap work as
+they do for the other games. **Seeing pulls on screen hasn't been tried on the real game yet.** It was built
+from how the game's screens are described and tested on pictures we drew. So:
+- **Read your wish history** now and then (in the game: **Wish → History**, then Read it from the game in
+  Pity Sense). It puts the count right, and it adds pulls that weren't seen.
+- A single wish whose animation wasn't seen is **asked about**, not counted by itself.
+- Your Primogems and Fates aren't read. Type your pulls under **Fix the numbers**; pulls you make are taken off.
+- **Both character wishes are one banner**, because the game counts them together. So are the Chronicled Wish
+  and the Lightrace Wish.
+- On the Weapon Event Wish and the Chronicled Wish, pick **Your chosen 5★** on Live, the same one as in the game
+  (the Epitomized Path). After a 5★, Pity Sense asks: is it yours, a featured one but not yours, or a lost one?
+  When the wish ends, the game clears your choice and its Fate Points. Pick again on the new banner. If Pity Sense
+  reads a new banner's featured 5★ and your choice isn't it, it does the same: the chosen one is no longer certain,
+  and Live asks you to pick again (a 5★ lost to the standard ones still makes the next one featured, as in the game).
+  Not a new banner? Use Undo. Pity Sense only knows a new banner by its names: when the next banner features your
+  chosen weapon again (a rerun), it can't tell, and keeps the old Fate Point. So whenever a new banner starts, set
+  **Your chosen 5★** to *Not chosen*, then pick again (picking the same one again changes nothing).
+- The Beginners' Wish has 20 pulls and no guaranteed 5★, so nothing on it is shown as certain.
+
+If something isn't recognised, Settings → Detection → **Check detection** shows which of the Wish screen's marks
+Pity Sense finds, and **Save this for a report** keeps that picture for a problem report.
+
 ## Fixing a number
 *Advanced → Fix the numbers* (compact layout: gear → *Advanced*) lets you set the pity, the
 50/50, add or remove pulls, and **Undo**
@@ -269,8 +309,9 @@ always see where a number came from. You can export the whole history as a sprea
 ## Putting back an earlier day
 
 Settings → App → **See earlier days**. Pity Sense keeps a copy of your numbers for each of the
-last 14 days it ran. Each copy shows your pity then and now. **Use this day** puts it back, after
-keeping a copy of what you have now; **Undo** takes it back. Pulls you made since that day are then
+last 14 days it ran. Each copy shows your pity then and now. **Use this day** first shows exactly what would
+change: the pulls, 5★s, 50/50 answers and pity, per banner. Nothing changes until you confirm. A copy of
+what you have now is kept, and **Undo** takes it back. Pulls you made since that day are then
 offered from the game's own history, if you've set that up. A copy made while another account
 profile was in use is only for that profile.
 
@@ -278,12 +319,23 @@ profile was in use is only for that profile.
 
 1. On the old PC: Settings → App → **Save a moving file**. It holds your numbers, pull history,
    profiles and settings. It never holds your Twitch login, your OBS password, your game UID or the
-   link to the game's history.
+   link to the game's history. You can lock it with a password. Keep that password safe: nobody can open the
+   file without it, and we can't recover it. A locked file needs this version of Pity Sense or a newer one.
 2. Copy the file to the new PC, and there choose Settings → App → **Open a moving file**. You see
    what's in it before anything changes.
 3. **Replace with this**. What was on that PC is kept first: **Undo**, or *Put everything back* in
    Earlier days, brings it back.
 4. Connect Twitch and your streaming app again, and check the game's history once.
+
+**A moving file every week.** Settings → App → *A moving file every week* saves one by itself in a folder you pick
+(another drive, a stick, a synced folder). It's off until you pick one. It waits while you're live or in a pull
+session, keeps the newest 4, and Settings says when the last one was saved or what went wrong.
+
+## If a test version keeps crashing
+
+If a test version crashes three times or more in its first three days on your PC, Pity Sense stops installing
+test versions by itself and says so. You can go back to the last version that ran well (if it's recent enough),
+wait for the next full release, or keep getting test versions. Your numbers stay.
 
 ## Check against the game's own history
 *Advanced → Fix the numbers → Check with the game's own history…* First open the pull history
@@ -304,7 +356,7 @@ in-game browser's own log; if the address isn't there, it tells you rather than 
 further.
 
 Once a check has worked, Pity Sense also uses the game's history **by itself**
-(*historyAuto*, on), always as an offer — it never changes your numbers on its own:
+(*Settings → Detection → Read the game's history by itself*, on), always as an offer — it never changes your numbers on its own:
 - **While you were away.** When it starts, it reads the history and offers to add the pulls
   Pity Sense never counted (made while it was closed, or on your phone): *"20 pulls made while
   Pity Sense wasn't counting — Add them?"* Each 5★ among them gets its pity and its 50/50 from
@@ -314,7 +366,8 @@ Once a check has worked, Pity Sense also uses the game's history **by itself**
   The history's link lasts about a day, so if it has run out (or you never set this up) and
   Pity Sense was closed for a couple of hours, it asks gently instead, once you open the
   Warp / Convene screen: *"Pulled while Pity Sense was closed?"*
-- **After your stream.** About 30 minutes after a pull session ends (the history takes a
+- **After your stream.** About 30 minutes after your stream ends, or after a pull session if Pity
+  Sense can't see your streaming app (the history takes a
   while to show new pulls), it checks quietly. If anything differs you'll see *"The game's
   history differs from Pity Sense"* with *Use the game's numbers* or *Leave it*.
 - **"Also count the pulls from just before?"** Starting a pull session right after pulls
@@ -328,11 +381,19 @@ tracker; **Save the pull history as a file** writes one.
   part) and the older [SRGF v1.0](https://uigf.org/en/standards/srgf.html). Saving writes UIGF
   v4 (it needs your UID, shown top left of the game's menu: Pity Sense never reads it from the
   game; a file you imported brings it along). SRGF can't hold the collaboration warps.
+- **Genshin Impact:** UIGF v4 (the Genshin part) and the older UIGF v2 and v3, which most
+  Genshin trackers wrote. Saving writes UIGF v4 (with your UID, as for Star Rail). Files without
+  a time zone get the one UIGF gives for the UID (6… America, 7… Europe, else Asia).
+- **Zenless Zone Zero:** UIGF v4 (the Zenless Zone Zero part). Saving writes UIGF v4 (with your
+  UID). The standard has no number yet for the two rerun channels (Exclusive Rescreening and
+  W-Engine Reverberation), and writing those pulls as the Exclusive or W-Engine Channel would add
+  them to the wrong count in other apps. So they stay out of the file, and saving says how many.
+  Pity Sense keeps them, and still reads files from other trackers that have them.
 - **Wuthering Waves:** there is no shared format yet (UIGF doesn't cover it, and the
   WuWa trackers don't document one), so Pity Sense writes its own file, using the same fields
   as the game's record service (`cardPoolType`, `qualityLevel`, `name`, `time`,
   `resourceId`), and reads it back — as well as a saved answer of that service.
-- Importing **never counts anything twice**: Star Rail warps by their own id, WuWa pulls by
+- Importing **never counts anything twice**: Star Rail, Genshin and Zenless Zone Zero pulls by their own id, WuWa pulls by
   banner, time and item. It then shows the file next to Pity Sense's numbers, like the
   history check, and changes them only if you choose *Use the game's numbers*.
 - A saved file holds every record of the game's history Pity Sense has seen or imported.
@@ -391,10 +452,16 @@ Settings → **Chat** (no Affiliate needed for any of it):
   bot's login, chat speaks as you until you sign it in again.
 - **Guess the pity**: viewers type `!guess 74` — the pull the next 5★ lands on. One guess each
   per round; when the 5★ lands, the closest wins (a tie: the one who guessed first), shown on
-  the card for a few seconds and said in chat. `!guesses` shows the leaderboard. A round opens
+  the card for a few seconds and said in chat. `!guesses` shows this month's race: it starts over on
+  the 1st, by your PC's clock, and a win counts for the month its 5★ landed in. `!guesses last` is the
+  month before, `!guesses all` of all time; the past months are in Settings → Chat. A round opens
   with each pull session (you can switch that off) or with **Open a round**; mods can type
   `!guess open`, `!guess close` or `!guess reset`. A 10-pull whose order wasn't seen has no
   exact pity, so that round has no winner.
+- **!bless**: viewers type it before a pull. A blessing is for the next pull (one or ten) that starts
+  after it, one per viewer; typed while a pull is already playing, it's for the one after. If a 5★ lands,
+  everyone who blessed that pull gets a Lucky Charm (`!lucky`, the recap, and the 5★ line in chat, with
+  five names at most). It makes no chat lines of its own. Taking the pull back takes the Lucky Charms back.
 - **Goal**: what you're pulling for, e.g. "Pearl E1 + light cone" (2 featured characters and
   1 featured light cone or weapon; a lost 50/50 doesn't count) or a number of pulls to save.
   The card shows the progress, `!goal` says it in chat, and reaching it gets its own moment.
@@ -403,12 +470,29 @@ Settings → **Chat** (no Affiliate needed for any of it):
 - **Commands**: each one on or off, renamed (if Nightbot or Fossabot already answers `!pity`),
   how often it answers, and "Only live". Each shows the reply it would give right now.
   Whatever you set, viewers get at most 10 replies in 30 seconds, so chat can't be flooded.
-- **For your mods**: what they can do from chat (`!won` / `!lost`, `!setpity 42`,
+- **For your mods**: what they can do from chat (`!won` / `!lost` / `!other`, `!setpity 42`,
   `!setpulls 160`, `!undopull`, `!session`), ready to paste in Discord. Every change a mod
   makes shows on Live and in the pull log with their name ("@Mia set pity to 42"), and
   **Undo** takes back exactly that change: pulls made since stay counted. When a 5★'s 50/50
   can't be told from its name, chat asks: "Mods: !won / !lost" (a reply to that line works too).
+  Where you choose the 5★ you're after (Genshin Impact's Weapon Event Wish), the question says what each
+  answer means: `!won` = the one you chose, `!other` = another featured one, `!lost` = a standard one.
+  A wrong `!won` is put right by `!other`.
   One 5★ is asked about at a time, so two mods answering together never settle the next one.
+
+**Guess the pity with Channel Points** (Twitch Affiliates and Partners): *Settings → Chat → Also guess with Channel Points*. Twitch asks you for one more permission when you switch it on. Pity Sense then makes a reward called "Guess the pity" that's open while a round is. Viewers redeem it and type a number; `!guess` stays free, and one person has one guess a round either way. Points go back when a guess is too late, isn't a number in range or is a second one, and when a round is called off. They're taken 10 minutes after a round is decided. Switching this off, disconnecting Twitch and quitting Pity Sense close the reward first, take what's decided and give everything else back. If Pity Sense crashes, the PC goes off or Twitch doesn't answer, the reward stays open on Twitch until the next start: points spent meanwhile go back then, and you can pause the reward on Twitch yourself at any time.
+
+### The mod page
+
+Settings → Mod page shows your live pity on a phone in your home, with an Undo for the last pull and the 50/50 answer. It's for someone at home with you, or your own phone. Mods somewhere else use the chat commands.
+
+1. Click **Turn on…** and read the question. Use it only on your own network at home.
+2. Type the mod's name, choose what they can do and for how long, and click **Make their link**.
+3. Scan the QR code with their phone. The phone must be on the same Wi-Fi as your PC. If Windows asks about its firewall, allow private networks only.
+
+Each link works in one browser. Everything a mod does shows their name on Live and in the pull log, with Undo. **End access** closes their page at once. The page turns off when you close Pity Sense, unless you choose "Turn on again when Pity Sense starts". While your card is hidden or frozen on stream, the page shows no numbers either.
+
+If Windows treats your home network as public, the page stays off: in Windows Settings → Network & internet → your connection, choose Private network first.
 
 ## Languages
 **Your viewers' language** — Settings → Overlay → **Viewers' language**: the overlay, the
@@ -421,9 +505,18 @@ including the tracker's messages, the pull log and error advice, in the same 8 l
 *Automatic* (the default) follows your Windows language. Two things stay in English for now:
 the "What's new" notes and the occasional notice sent from the developer.
 
-**The game in another language** works too: pulls are counted in any game language. The
-names of 5★s and "pulls available" are read from English game text, so with another game
-language they may stay blank.
+**The game in another language** works too, with nothing to install. Pulls are counted in any
+game language, and the banner's title and 5★ names are read in the game's own: Japanese,
+Korean, Simplified and Traditional Chinese, German, Spanish, French, Portuguese and Thai in
+Honkai: Star Rail and Wuthering Waves, and Indonesian, Russian and Vietnamese in Honkai: Star Rail. Pity Sense finds the
+language on the banner screen; Settings → Detection → **Game text language** shows it and lets
+you pick another. Names show on stream in English. What can't be read for sure is asked:
+- **A featured 5★'s name:** pick it from the list (as your game writes it). It's remembered for that banner.
+- **Which banner a pull was on:** the pull waits until you say. It's asked once per banner title: one answer counts
+  every pull waiting on it and is remembered. Expect it on Wuthering Waves' standard, collab and Reverb
+  convenes, and on every convene in Portuguese and Thai. Wrong button? **Undo**, and it asks again.
+
+Genshin Impact and Zenless Zone Zero are read in English only so far. In another language their pulls are still counted, and Pity Sense asks what it can't read.
 
 ## Integrations (Streamer.bot, Stream Deck, custom alerts)
 **Streamer.bot**, ready-made: Settings → **Streamer.bot & other tools** → **Copy the
@@ -457,7 +550,8 @@ also come with the app (in `resources\web\legal` inside its install folder).
 - **Sent over the internet:** the update check (GitHub, at start and every 6 hours), the
   game-pack fetch (GitHub, hourly), Twitch calls if you connected Twitch, and — only when
   you click *Check* — the game's history address to the game's own official server (once a
-  check has worked, also by itself at start and after a stream; *historyAuto* turns that off).
+  check has worked, also by itself at start, around pull sessions and after a stream; *Read the game's
+  history by itself* in Settings → Detection turns that off).
 - **Report a problem** and **Send feedback** only make a file on your PC. You see every
   part of it before it's saved (passwords, logins, the game's history link, your Windows
   user name and folders are taken out). *Include the last 3 minutes* is on by default: what
