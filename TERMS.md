@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Terms of Use
 
-*Last updated: 8 December 2026*
+*Last updated: 9 December 2026*
 
 These terms are the agreement between you and **David Gripman**, the person who makes
 Pity Sense ("we", "us"). They cover the Pity Sense desktop app for Windows, its overlay,
@@ -48,17 +48,19 @@ licences. Nothing in these terms limits what those licences let you do with thos
 ## 4. The games and their publishers
 
 Pity Sense is a fan-made tool. It is **not affiliated with, endorsed by or sponsored by**
-HoYoverse, Cognosphere or miHoYo (Honkai: Star Rail), Kuro Games (Wuthering Waves),
-Twitch, the OBS Project, or any other company named in Pity Sense.
+HoYoverse, Cognosphere or miHoYo (Honkai: Star Rail, Genshin Impact, Zenless Zone Zero), Kuro
+Games (Wuthering Waves), Twitch, the OBS Project, or any other company named in Pity Sense.
 
 What Pity Sense does with a game:
 
 - It **looks at the game's picture** through Windows' screen capture — the same thing OBS
   does to show the game on stream.
-- **Only when you click *Check*** (the game's own history), it reads the game's own log or
-  cache files to find the history link the game saved when you opened its pull history,
-  and sends that link to the publisher's official history server to get the records you
-  can see in the game. It sends that link nowhere else.
+- **Once you have clicked *Check*** for a game (the game's own history), it reads that game's
+  own log or cache files to find the history link the game saved when you opened its pull
+  history, and sends that link to the publisher's official history server to get the records
+  you can see in the game. It does this when you click, and from then on also by itself for
+  that game: when Pity Sense starts, around pull sessions and after your stream, unless you switch
+  that off (Settings → Detection). It sends that link nowhere else.
 
 It never reads the game's memory, never injects anything into the game, never sends input
 to it, and never changes any game file or setting.
@@ -151,9 +153,9 @@ country that can't be set aside by agreement.
 
 ## 14. Trademarks and general
 
-"Pity Sense" and its logo belong to David Gripman. Honkai: Star Rail, HoYoverse and miHoYo
-are trademarks of their owners (Cognosphere / miHoYo); Wuthering Waves and Kuro Games are
-trademarks of Kuro Games; Twitch is a trademark of Twitch Interactive, Inc.; OBS and OBS
+"Pity Sense" and its logo belong to David Gripman. Honkai: Star Rail, Genshin Impact, Zenless
+Zone Zero, HoYoverse and miHoYo are trademarks of their owners (Cognosphere / miHoYo);
+Wuthering Waves and Kuro Games are trademarks of Kuro Games; Twitch is a trademark of Twitch Interactive, Inc.; OBS and OBS
 Studio belong to the OBS Project; Windows to Microsoft; Discord to Discord Inc. All other
 names and trademarks belong to their owners and are used only to say what Pity Sense works
 with.
