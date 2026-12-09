@@ -21,6 +21,19 @@
         "perPull": 160
       },
       "pullScreen": "Warp",
+      "texts": {
+        "picker": "Star Rail",
+        "historyWhere": "Warp → Records",
+        "readingHistory": "Reading your warp history from the game… (a few seconds)",
+        "onScreen": "On the Warp screen — start a pull session?",
+        "openScreen": "Open the Warp screen",
+        "openToCheck": "Open the Warp screen to check",
+        "openOnce": "Open the Warp / Convene screen once",
+        "openOnceHelp": "Open the Convene / Warp screen in the game once. Pity Sense lines itself up with your capture by itself.",
+        "spentOne": "Your Stellar Jade and passes show 1 pull spent since Pity Sense last saw them.",
+        "spentMany": "Your Stellar Jade and passes show {n} pulls spent since Pity Sense last saw them.",
+        "gearGoal": "Featured light cones"
+      },
       "layout": {
         "ui": [
           {
@@ -249,16 +262,82 @@
           "en": [
             "character event warp"
           ],
+          "ja": [
+            "イベント跳躍・キャラクター"
+          ],
+          "ko": [
+            "캐릭터 이벤트 워프"
+          ],
           "zh-Hans": [
             "角色活动跃迁"
+          ],
+          "zh-Hant": [
+            "角色活動躍遷"
+          ],
+          "de": [
+            "Figuren-Aktionswarp"
+          ],
+          "es": [
+            "Salto de evento de personaje"
+          ],
+          "fr": [
+            "Saut événement de personnage"
+          ],
+          "id": [
+            "Event Warp Karakter"
+          ],
+          "pt": [
+            "Salto Hiperespacial de Evento de Personagem"
+          ],
+          "ru": [
+            "Прыжок события: Персонаж"
+          ],
+          "th": [
+            "กิจกรรมวาร์ปตัวละคร"
+          ],
+          "vi": [
+            "Bước Nhảy Sự Kiện Nhân Vật"
           ]
         },
         "lightcone": {
           "en": [
             "light cone event warp"
           ],
+          "ja": [
+            "イベント跳躍・光円錐"
+          ],
+          "ko": [
+            "광추 이벤트 워프"
+          ],
           "zh-Hans": [
             "光锥活动跃迁"
+          ],
+          "zh-Hant": [
+            "光錐活動躍遷"
+          ],
+          "de": [
+            "Lichtkegel-Aktionswarp"
+          ],
+          "es": [
+            "Salto de evento de cono de luz"
+          ],
+          "fr": [
+            "Saut événement de cône de lumière"
+          ],
+          "id": [
+            "Event Warp Light Cone"
+          ],
+          "pt": [
+            "Salto Hiperespacial de Evento de Cone de Luz"
+          ],
+          "ru": [
+            "Прыжок события: Световой конус"
+          ],
+          "th": [
+            "กิจกรรมวาร์ป Light Cone"
+          ],
+          "vi": [
+            "Bước Nhảy Sự Kiện Nón Ánh Sáng"
           ]
         },
         "standard": {
@@ -266,21 +345,127 @@
             "stellar warp",
             "regular warp"
           ],
+          "ja": [
+            "恒常跳躍"
+          ],
+          "ko": [
+            "상시 워프"
+          ],
           "zh-Hans": [
+            "常驻跃迁",
             "群星跃迁"
+          ],
+          "zh-Hant": [
+            "常駐躍遷"
+          ],
+          "de": [
+            "Standardwarp"
+          ],
+          "es": [
+            "Salto normal"
+          ],
+          "fr": [
+            "Saut hyperespace classique"
+          ],
+          "id": [
+            "Warp Reguler"
+          ],
+          "pt": [
+            "Salto Hiperespacial Permanente"
+          ],
+          "ru": [
+            "Стандартный прыжок"
+          ],
+          "th": [
+            "วาร์ปถาวร"
+          ],
+          "vi": [
+            "Bước Nhảy Vĩnh Viễn"
           ]
         },
         "departure": {
           "en": [
-            "departure warp"
+            "departure warp",
+            "starter warp"
+          ],
+          "ja": [
+            "初心者跳躍"
+          ],
+          "ko": [
+            "초보자 워프"
           ],
           "zh-Hans": [
+            "新手跃迁",
             "始发跃迁"
+          ],
+          "zh-Hant": [
+            "新手躍遷"
+          ],
+          "de": [
+            "Einsteigerwarp"
+          ],
+          "es": [
+            "Salto de principiante"
+          ],
+          "fr": [
+            "Saut hyperespace de départ"
+          ],
+          "id": [
+            "Warp Pemula"
+          ],
+          "pt": [
+            "Salto Hiperespacial Inicial"
+          ],
+          "ru": [
+            "Прыжок новичка"
+          ],
+          "th": [
+            "วาร์ปสำหรับมือใหม่"
+          ],
+          "vi": [
+            "Bước Nhảy Tân Thủ"
           ]
         },
         "collab": {
           "en": [
-            "collaboration warp !light !cone"
+            "collaboration warp !light !cone",
+            "~collaboration warp"
+          ],
+          "ja": [
+            "~コラボ跳躍"
+          ],
+          "ko": [
+            "~콜라보 워프"
+          ],
+          "zh-Hans": [
+            "~联动跃迁"
+          ],
+          "zh-Hant": [
+            "~聯動躍遷"
+          ],
+          "de": [
+            "~Kollaborationswarp"
+          ],
+          "es": [
+            "Saltos de colaboración de ~"
+          ],
+          "fr": [
+            "Saut de collaboration ~"
+          ],
+          "id": [
+            "Warp Kolaborasi ~"
+          ],
+          "pt": [
+            "Salto Hiperespacial de Colaboração de ~"
+          ],
+          "ru": [
+            "Совместный Прыжок ~"
+          ],
+          "th": [
+            "การวาร์ปคอลแลบ ~"
+          ],
+          "vi": [
+            "Bước Nhảy Hợp Tác ~"
           ]
         },
         "collabcone": {
@@ -319,6 +504,21 @@
         "perPull": 160
       },
       "pullScreen": "Convene",
+      "texts": {
+        "picker": "WuWa",
+        "historyWhere": "Convene → History",
+        "readingHistory": "Reading your convene history from the game… (a few seconds)",
+        "onScreen": "On the Convene screen — start a pull session?",
+        "openScreen": "Open the Convene screen",
+        "openToCheck": "Open the Convene screen to check",
+        "openOnce": "Open the Warp / Convene screen once",
+        "openOnceHelp": "Open the Convene / Warp screen in the game once. Pity Sense lines itself up with your capture by itself.",
+        "spentOne": "Your Astrite and Tides show 1 pull spent since Pity Sense last saw them.",
+        "spentMany": "Your Astrite and Tides show {n} pulls spent since Pity Sense last saw them.",
+        "gearGoal": "Featured weapons",
+        "chooseFolder": "Choose the game folder…",
+        "markerMissing": "Wuthering Waves' results screen looks different (its \"Extra Rewards\" corner wasn't found on your last pulls), maybe after a game update. Pulls are still counted: any pull that starts on the Convene screen counts. If one is missed or counted twice, fix it in the pull log."
+      },
       "layout": {
         "ui": [
           {
@@ -729,8 +929,27 @@
             "featured resonator convene"
           ],
           "zh-Hans": [
+            "角色活动唤取",
             "角色 精准调谐",
             "角色 !常驻 !联动 !新手 !新旅 !忆旅"
+          ],
+          "zh-Hant": [
+            "角色活動喚取"
+          ],
+          "ja": [
+            "共鳴者集音（イベント）"
+          ],
+          "ko": [
+            "캐릭터 이벤트 튜닝"
+          ],
+          "de": [
+            "Hervorgehobenes Resonator-Zusammenrufen"
+          ],
+          "es": [
+            "Invocación de Resonadores destacada"
+          ],
+          "fr": [
+            "Convier : Personnages (Durée limitée)"
           ]
         },
         "weapon": {
@@ -738,8 +957,27 @@
             "featured weapon convene"
           ],
           "zh-Hans": [
+            "武器活动唤取",
             "武器 精准调谐",
             "武器 !常驻 !联动 !新手 !新旅 !忆旅"
+          ],
+          "zh-Hant": [
+            "武器活動喚取"
+          ],
+          "ja": [
+            "武器集音（イベント）"
+          ],
+          "ko": [
+            "무기 이벤트 튜닝"
+          ],
+          "de": [
+            "Hervorgehobenes Waffen-Zusammenrufen"
+          ],
+          "es": [
+            "Invocación de armas destacada"
+          ],
+          "fr": [
+            "Convier : Armes (Durée limitée)"
           ]
         },
         "standard": {
@@ -747,6 +985,7 @@
             "standard resonator convene"
           ],
           "zh-Hans": [
+            "角色常驻唤取",
             "角色 常驻",
             "常驻 !武器"
           ]
@@ -756,6 +995,7 @@
             "standard weapon convene"
           ],
           "zh-Hans": [
+            "武器常驻唤取",
             "武器 常驻"
           ]
         },
@@ -765,6 +1005,7 @@
             "beginner convene !choice"
           ],
           "zh-Hans": [
+            "新手唤取",
             "新手 !自选"
           ]
         },
@@ -773,7 +1014,11 @@
             "reverb resonator convene"
           ],
           "zh-Hans": [
+            "角色忆旅唤取",
             "角色 忆旅"
+          ],
+          "zh-Hant": [
+            "角色憶旅喚取"
           ]
         },
         "reverbweapon": {
@@ -781,7 +1026,11 @@
             "reverb weapon convene"
           ],
           "zh-Hans": [
+            "武器忆旅唤取",
             "武器 忆旅"
+          ],
+          "zh-Hant": [
+            "武器憶旅喚取"
           ]
         },
         "collab": {
@@ -789,6 +1038,7 @@
             "collab resonator convene"
           ],
           "zh-Hans": [
+            "角色联动唤取",
             "角色 联动"
           ]
         },
@@ -797,6 +1047,7 @@
             "collab weapon convene"
           ],
           "zh-Hans": [
+            "武器联动唤取",
             "武器 联动"
           ]
         }
