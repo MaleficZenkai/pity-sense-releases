@@ -21,6 +21,12 @@
 //   Pity changed        %pity% %hardPity% %softPity% %guaranteed% %pullsAvailable% %bannerName% %gameName%
 //   Pull session started   %bannerName% %gameName%
 //   Pull session ended     %pulls% %fourStars% %fiveStars% %won5050% %lost5050% %averagePity% %gameName%
+//   Guess the pity opened      %guesses% %from% %hardPity% %command% (what viewers type) %bannerName% %gameName%
+//   Guess the pity closed      %guesses% %bannerName% %gameName%   (no new guesses; the round goes on until the 5★)
+//   Guess the pity won         %winner% %guess% %pity% %exact% %guesses% %monthWins% (the winner's wins this month) %bannerName% %gameName%
+//   Guess the pity: no winner  %reason% (unknown_pity / session_over) %guesses% %bannerName% %gameName%
+//   Goal moved                 %title% %have% %need% %percent% %kind% (copies / save) %gameName%
+//   Goal complete              %title% %have% %need% %kind% %gameName%
 //   Connected / Disconnected   %version% (Pity Sense's version, on Connected)
 // Every trigger also gets %pitySenseEvent% (the event's type) and %pitySenseJson% (the event as sent).
 //
@@ -55,6 +61,12 @@ public class CPHInline
         { "Pity changed", "pitysense_state" },
         { "Pull session started", "pitysense_session_start" },
         { "Pull session ended", "pitysense_session_end" },
+        { "Guess the pity opened", "pitysense_guess_open" },
+        { "Guess the pity closed", "pitysense_guess_close" },
+        { "Guess the pity won", "pitysense_guess_won" },
+        { "Guess the pity: no winner", "pitysense_guess_nobody" },
+        { "Goal moved", "pitysense_goal_progress" },
+        { "Goal complete", "pitysense_goal_done" },
         { "Connected", "pitysense_connected" },
         { "Disconnected", "pitysense_disconnected" },
     };
@@ -248,6 +260,39 @@ public class CPHInline
                 args["won5050"] = Int(e, "won5050"); args["lost5050"] = Int(e, "lost5050");
                 args["averagePity"] = Str(e, "averagePity");
                 Fire("pitysense_session_end", type, raw, args);
+                return false;
+
+            case "guess_open":
+                Common(e, args);
+                args["guesses"] = Int(e, "guesses"); args["from"] = Int(e, "from"); args["hardPity"] = Int(e, "hardPity"); args["command"] = Str(e, "command");
+                Fire("pitysense_guess_open", type, raw, args);
+                return false;
+
+            case "guess_close":
+                Common(e, args);
+                args["guesses"] = Int(e, "guesses");
+                Fire("pitysense_guess_close", type, raw, args);
+                return false;
+
+            case "guess_end":
+                Common(e, args);
+                args["reason"] = Str(e, "reason"); args["guesses"] = Int(e, "guesses");
+                args["winner"] = Str(e, "winner"); args["guess"] = Int(e, "guess"); args["pity"] = Int(e, "pity");
+                args["exact"] = Bool(e, "exact"); args["monthWins"] = Int(e, "monthWins");
+                Fire(Str(e, "reason") == "won" ? "pitysense_guess_won" : "pitysense_guess_nobody", type, raw, args);
+                return false;
+
+            case "goal_progress":   // (a goal can span banners: the game only)
+                args["game"] = Str(e, "game"); args["gameName"] = Str(e, "gameName");
+                args["title"] = Str(e, "title"); args["kind"] = Str(e, "kind"); args["have"] = Int(e, "have"); args["need"] = Int(e, "need");
+                args["percent"] = Int(e, "percent");
+                Fire("pitysense_goal_progress", type, raw, args);
+                return false;
+
+            case "goal_done":
+                args["game"] = Str(e, "game"); args["gameName"] = Str(e, "gameName");
+                args["title"] = Str(e, "title"); args["kind"] = Str(e, "kind"); args["have"] = Int(e, "have"); args["need"] = Int(e, "need");
+                Fire("pitysense_goal_done", type, raw, args);
                 return false;
 
             default:
