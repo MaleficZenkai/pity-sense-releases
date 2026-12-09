@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 8 December 2026*
+*Last updated: 9 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -17,7 +17,8 @@ Sense Discord, https://discord.gg/EgxNcPzcWs
 - It connects to the internet only to: **check for updates** and **download game packs**
   (GitHub); talk to **Twitch**, if you connect Twitch; and, **once you have clicked *Check***
   for a game, send that game's own history link to **the game publisher's official server**
-  (when you click, and by itself at start and after a pull session).
+  (when you click, and by itself at start, around pull sessions and after your stream, unless
+  you switch that off).
 - **Report a problem** and **Send feedback** only make a file on your PC. You see everything
   in it before it's saved, and it reaches us only if you post it in our Discord yourself.
   Nothing is ever sent automatically, also not after a crash.
@@ -32,10 +33,10 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 
 | What | Why | How long |
 |---|---|---|
-| **Your numbers**: pity, 50/50 and guarantees, session stats, pulls available, the pull log (the last 40 pulls), settings, learned digit shapes (`store\`) | The tracker's job | Until you delete them; 14 daily backups (`store\backups\`) |
+| **Your numbers**: pity, 50/50 and guarantees, the featured 5★ you said you chose and when, session stats, pulls available, the pull log (the last 40 pulls), settings (with the language your game's text is in, and small pictures of the banner titles you were asked about, with the banner you said each is), learned digit shapes (`store\`) | The tracker's job | Until you delete them; 14 daily backups (`store\backups\`) |
 | **Pull history** (`history\`): a record of every change to your numbers | So every number can be explained, undone and exported | Until you delete it |
 | **Game history records** you read with *Check* or import from a UIGF/SRGF file (each pull's item, banner and time), and the **UID** only if the imported file has one or you type it in for an export | So imports and checks never count a pull twice, and so you can export your history | Until you delete them |
-| **Account profiles** (for example *Main* and *Alt*, per game): each profile's own numbers and game history records, and the profile name you type. Each profile is tied to its game account by a **scrambled tag** (a salted hash) of the account's player ID from the game's history; the ID itself is never kept for this, and the salt is a random number made on your PC (`accountSalt` in `app-settings.json`), so the tag means nothing anywhere else | So each account's pulls stay in its own profile and another account's history is never mixed in | Until you delete the profile |
+| **Account profiles** (for example *Main* and *Alt*, per game): each profile's own numbers and game history records, and the profile name you type. Each profile is tied to its game account by a **scrambled tag** (a salted hash) of the account's player ID from the game's history; the ID itself is never kept for this, and the salt is a random number made on your PC (`accountSalt` in `app-settings.json`), so the tag means nothing anywhere else | So each account's pulls stay in its own profile and another account's history is never mixed in | Until you delete the profile, or untie it (the tag and that account's history records go) |
 | **Learned server clocks** (Wuthering Waves): for each game server, its time zone and when it was last confirmed, worked out from your own pulls | So pulls from the game's history line up with the pulls you watched | With your numbers |
 | **Your streaming scene's layout**, if you use the overlay's camera and game placement: the canvas size, where your camera and the game sit as fractions of it, and the camera source's name (for example "Webcam"), read from OBS Studio or Streamlabs Desktop (never changed there) | So the overlay card stays clear of your camera and the vertical layout fits your scene | With your settings |
 | **Keyboard shortcuts**: whether they are on and which keys you chose for each action (`hotkeys` in `app-settings.json`), and the *hide* and *freeze* state, if you left either on | So the shortcuts and the stream controls work, and still hold after a restart | Until you change or delete them |
@@ -45,6 +46,7 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
 | **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
+| **5★ clips**, only if you switch on *Make a short of every 5★* (off by default): vertical videos in the folder you pick, made from your streaming app's own replay files. They hold whatever was on your stream: the game and its sound, your voice, your camera, chat, alerts and music. The list of the latest ones (`five-clips.json`: the 5★, the replay's and the clip's place) and your choices (the folders, length, framing, and the OBS settings as they were before you let Pity Sense change them: `fiveClips` in `app-settings.json`) | So you have a clip of each 5★ to post yourself, if you want to | The videos are yours: Pity Sense never deletes or uploads them. The list: the latest 20 |
 | **Logs** (`logs\`): what the app and the detector did, with passwords, tokens and history links cut out | To find problems | Daily logs 14 days; `app.log` rolled over at 2 MB |
 | **Crash dumps** (`Crashpad\`), if the app crashes | To find the cause, if you send one | 10 newest. Never uploaded |
 | **Whether Pity Sense closed normally** (`run.json`), and if it didn't, the time, the version and that run's last log lines (`last-crash.json`) | So the next start can ask whether you want to report it | Until the next start, or until you answer |
@@ -52,17 +54,32 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **The OBS WebSocket password, the Streamlabs Desktop API token (only if you enter one — usually none is needed) and the Twitch login (an access token and a refresh token)**, encrypted with Windows' per-user encryption (DPAPI) | To reconnect without asking again; the refresh token lets Pity Sense renew the login before it runs out | Until you disconnect (*Forget password*, *Forget token*), or until Twitch ends the login (a refresh token stops working after about 30 days unused, or when you remove access on Twitch). If they can't be encrypted, they aren't saved at all |
 | **Your Twitch account name and ID** (not the token) | To show who is connected and use the Twitch features | Until you disconnect |
 | **Guess the pity, your goal and your mods' changes**, if you turn chat commands on: the Twitch names of viewers who guess and win, their guesses and wins (the leaderboard and the last 60 wins), your goal, and the names of mods who changed a number with what they changed (the last 50) | The chat game, the leaderboard, and *Undo* for mods' changes | Until you reset or delete them; also in the daily backups |
+| **The monthly race** of Guess the pity: each month's winners (Twitch name, wins, exact guesses and the time of the newest win) | This month's leaderboard and the winners of past months | This month and last month: everyone who won. Older months: the 10 best, for 2 years. *Reset* on the leaderboard deletes all of it |
+| **Channel Points guesses**, only if you switch on *Also guess with Channel Points*: the reward's ID, and the ID of each redemption until its points were taken or refunded; if the reward couldn't be closed when you disconnected Twitch, its ID and that account's ID | So nobody's points are taken twice or lost | About an hour after Twitch has settled it; the last two until the reward is closed |
 | **A bot account's Twitch login**, only if you connect one so chat replies come from it: its name and ID, and its tokens, encrypted like your own login | To speak in your chat as that account | Until you disconnect it or Twitch |
-| **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on | The chat feature and the recap | With your numbers |
+| **Names of Twitch viewers who used `!bless`** (the Lucky Charm), if you turn chat commands on: who blessed the next pull and the last 3 blessed pulls, and how many 5★s each viewer has blessed (at most 1,000 viewers) | The chat feature and the recap, and so a pull you remove takes its credits with it | With your numbers; each `!bless` is also in the pull history |
+| **The mod page**, only if you turn it on: for each mod you make a link for (at most 12), the name you type, what they may do, when their access ends, when they last opened it, a scrambled copy (a hash) of their link and the public key of the browser that opened it; the last 100 things that happened (a name, what, and when), in `mod-links.json`. Also this PC's address on your home network and whether the page comes back after a restart (`modPage` in `app-settings.json`), and the page's own secret key, encrypted with DPAPI | So only the browsers you let in can open it, and you can see who did what | A mod: until their access ends (12 hours, 7 days or 30 days) or you end it. The list of what happened: until newer ones push it out or you delete the file. The key: until you end everyone's access (a new one replaces it) or delete the settings. If the key can't be encrypted, links work only until Pity Sense closes, and none of this is saved except the address |
+| **The weekly moving file**, only if you turn it on: the folder you picked, when the last file was saved and its name, and its password, if you set one, encrypted with DPAPI (`weekly` in `app-settings.json`) | To save the file each week | Until you delete the settings; the password until you take it off. If it can't be encrypted, a password can't be set |
+| **How Pity Sense ran** (`crash-guard.json`): for the last 8 versions, when each run started (at most 60 runs), how long it lasted, whether it crashed, and the place in our own code if a crash named one | So a test version that keeps crashing on this PC is paused: no test version installs itself until you say so, or a fix or a full release is out | Until newer versions and runs replace it, or you delete it. It never leaves your PC, except as the crash note below |
+| **Your tester code's secret key**, only if you turn on *Add a crash note to my problem reports*, encrypted with DPAPI | To sign the crash note (section 4) | Deleted when you turn it off |
 | **The overlay file** (`overlay\Pity Sense overlay.html`), which your streaming app shows | So the overlay keeps working even if Pity Sense starts after your streaming app | Rewritten when it changes |
 | **OBS docks you paired** (*Add as OBS dock*): a scrambled copy (a hash) of each dock's key, at most 4 | So Pity Sense inside OBS stays signed in | 180 days, or until you choose *Remove the OBS docks* |
 | The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
-| Downloaded game packs (`packs.json`), a key that lets a newer start of Pity Sense close the old one (`handover.key`), and the updater's own files (including a random installation number, `.updaterId`, used for staged roll-outs) | Running and updating the app | Replaced as they change |
+| Downloaded game packs (`packs.json`), a key that lets a newer start of Pity Sense close the old one (`handover.key`), which copy of Pity Sense is running (`pitysense.lock`, `start.ack`), and the updater's own files (including a random installation number, `.updaterId`, used for staged roll-outs) | Running and updating the app | Replaced as they change |
 
 **Moving to a new PC.** If you click to save a moving file, Pity Sense puts your numbers, pull
-history, settings, 5★ pictures, the goal and the Guess the pity leaderboard (viewers' Twitch
-names) into one file, where you choose. It never contains logins, passwords, tokens, history
-links or your UID. It isn't encrypted, and it goes nowhere unless you copy it yourself.
+history, settings, 5★ pictures, the goal, the Guess the pity leaderboard with its monthly race,
+and who used `!bless` (viewers' Twitch names) into one file, where you choose. It never contains
+logins, passwords, tokens, history links, your UID, or who may open the mod page. You can lock it
+with a password: the file is then encrypted (AES-256) and can't be opened without it. That
+password isn't saved anywhere, so we can't get it back for you. Without a password the file isn't
+encrypted. It goes nowhere unless you copy it yourself.
+
+**A moving file every week** is off until you turn it on and pick a folder. Pity Sense then saves
+the same file there about once a week and keeps the newest 4 of this PC; older ones of its own are
+deleted. If that folder is synced (OneDrive, Dropbox, Google Drive) or on another computer, that
+service or computer gets the file too, under its own policy. Set a password if you don't want them
+to be able to read it. Files saved before you set one stay as they are.
 
 Pity Sense captures **only the game window you pick** (video only, never your microphone or
 camera), or the OBS capture or capture card that shows the game. To find the game, it looks at the titles of the windows open on your PC and, when OBS
@@ -82,7 +99,7 @@ react only to their own keys while they are on, and never record what you type.
 ## 2. What leaves your PC, and when
 
 ### Update checks — GitHub
-At start and then every 6 hours, Pity Sense asks the public release page on GitHub
+At start and then every 6 hours (every hour if you get test versions), Pity Sense asks the public release page on GitHub
 (`github.com/MaleficZenkai/pity-sense-releases`) whether there is a newer version, and
 downloads it if there is. GitHub (owned by Microsoft) receives what any download sends: your
 **IP address**, the request itself (which shows the installed version and update channel)
@@ -106,6 +123,9 @@ commands and announcements you switch on), and to start and end Predictions and 
 (if you switch those on). Chat messages are read only to spot commands; they aren't saved,
 except the names, guesses and changes in section 1. If you connect a **bot account**, the same
 is done with its login, only to check and renew it and to post messages in your chat. If you
+switch on *Also guess with Channel Points*, Pity Sense asks you on Twitch for one more permission
+(managing Channel Points rewards) and, while it is on, makes and looks after its own reward, reads who
+redeemed it and the number they typed every few seconds, and tells Twitch to take or refund the points. If you
 set a command to *Only live*, Pity Sense also asks Twitch whether you are live, every 2 minutes
 (more often for a few minutes after your stream starts). Disconnecting stops all of it; you can also remove
 Pity Sense's access at https://www.twitch.tv/settings/connections. Twitch's privacy notice
@@ -115,20 +135,33 @@ applies.
 When you open the pull history inside the game, the game saves that page's address (the
 "history link") in its own log or cache files. The link includes a key, made by the game,
 that opens **your** pull history for about a day. When you click *Check*, and from then on by
-itself for that game (when Pity Sense starts, and about 30 minutes after a pull session, to see
-whether pulls are missing), Pity Sense:
+itself for that game, to see whether pulls are missing, Pity Sense does the steps below. By itself
+means: when Pity Sense starts (and when your passes show that pulls were made while it was closed),
+when you start a pull session, when you put an earlier day back, and about 30 minutes after your
+stream ends (or after a pull session, if it can't see your stream). Settings → Detection → *Read the
+game's history by itself* switches all of that off; then it happens only when you click *Check*.
+Pity Sense:
 
-1. reads those files of the game to find the link (Honkai: Star Rail: `Player.log` and the
-   in-game browser's cache; Wuthering Waves: the in-game browser's `debug.log`, found
-   through the folder you chose, Windows' list of programs that ran, or the usual install
-   folders);
-2. sends the link's details to **the publisher's official history server only** —
-   HoYoverse's (`public-operation-hkrpg-sg.hoyoverse.com` or
-   `public-operation-hkrpg.mihoyo.com`) for Star Rail, Kuro Games'
-   (`gmserver-api.aki-game2.net` or `gmserver-api.aki-game2.com`) for Wuthering Waves —
-   the same request the game's history page makes, one at a time;
+1. reads those files of the game to find the link, and nothing else of the game;
+2. sends the link's details to **the publisher's official history server only**: the same
+   request the game's history page makes, one at a time;
 3. uses the records that come back (item, rarity, time) to work out your pity and 50/50,
    and shows them next to Pity Sense's own numbers.
+
+The files it reads and the server it asks, game by game:
+
+- **Honkai: Star Rail**: `Player.log` and the in-game browser's cache. HoYoverse's
+  `public-operation-hkrpg-sg.hoyoverse.com` or `public-operation-hkrpg.mihoyo.com`.
+- **Genshin Impact**: `output_log.txt` (in `AppData\LocalLow\miHoYo\Genshin Impact`, or `原神` for
+  the Chinese version), which says where the game is installed, and there the in-game browser's
+  cache file (`data_2` in `webCaches`). HoYoverse's `public-operation-hk4e-sg.hoyoverse.com` or
+  `public-operation-hk4e.mihoyo.com`.
+- **Zenless Zone Zero**: `Player.log` (in `AppData\LocalLow\miHoYo\ZenlessZoneZero`, or `绝区零` for
+  the Chinese version), and the in-game browser's cache file, found the same way. HoYoverse's
+  `public-operation-nap-sg.hoyoverse.com` or `public-operation-nap.mihoyo.com`.
+- **Wuthering Waves**: the in-game browser's `debug.log`, found through the folder you chose,
+  Windows' list of programs that ran, or the usual install folders. Kuro Games'
+  `gmserver-api.aki-game2.net` or `gmserver-api.aki-game2.com`.
 
 The link is **never saved, never written to a log and never sent anywhere else**, and the
 records that come back are kept only on your PC (section 1). Your numbers change only when you
@@ -157,7 +190,25 @@ you are streaming and, when you click, to help place the overlay. Nothing goes o
 ### Other programs on your PC
 Pity Sense runs a small server that only this PC can reach (`127.0.0.1`). Your streaming
 app loads the overlay from it, and programs such as Streamer.bot can follow your pity and
-pulls through a read-only feed. It carries numbers, never passwords or logins.
+pulls through a read-only feed. It carries numbers, your goal, and the Twitch name and guess of
+whoever wins Guess the pity, never passwords or logins.
+
+### The mod page — on your home network, only if you turn it on
+*Settings → Mod page* shows your live numbers on the phone or computer of a mod you made a link
+for. It is off until you turn it on. While it's on, Pity Sense can also be reached by other devices
+on the **same home network**, at one address that serves this page and nothing else. It turns away
+devices outside your home network as far as it can tell from their address, and it doesn't open on
+a network Windows calls public. A router that forwards the port, a VPN or a proxy can make a device
+elsewhere look local; without a link you made, that device gets nothing but the page itself, and
+everything after that is encrypted. It turns itself off
+when Pity Sense closes, unless you choose that it comes back.
+
+A mod sees what your overlay shows (game, banner, pity, the next 5★, the session, the 50/50 record,
+pulls on hand, the last 5★) and their own name. If you allow it, they can take back the last pull
+and answer a 50/50; you see their name, with *Undo*. The numbers and presses are encrypted between
+the mod's browser and your PC. Nothing goes over the internet or to us. A device's network address
+is used to answer it and to limit how often it may ask, and isn't saved. The mod's browser keeps
+its own key and the language chosen until the mod clears that page's data.
 
 ### Links you click
 Links in the app (the user guide, Twitch, GitHub, OBS) open in your own web browser, under
@@ -211,6 +262,13 @@ us only if you do. A problem report contains:
   free disk space, graphics acceleration), the capture's health (its size, speed, freezes and
   restarts, no pictures), which streaming app, scene and source show the overlay and how it is
   placed, and, if you add it, your answers to the beta testers' *Verify on a real PC* list;
+- **only if you turned on** *Add a crash note to my problem reports* (Settings → App, test
+  versions only, off by default), a *crash note*: for the last 4 versions that ran here, the day
+  each first ran and, for its first 72 hours, how many runs there were and how they ended, whole
+  hours in all, and places in our own code; plus a random *tester code*, the same in each of
+  your notes until you turn it off. It has no name, folder, log line or time of day. We use it to see
+  whether a test version crashes for many testers; if you give us your tester code, we also
+  know which notes are yours;
 - **unless you untick it** (it's ticked when the dialog opens), *the last 3 minutes*: what
   the tracker read from the game, as numbers only (no pictures or sound), and the readings
   saved with the pull you picked;
@@ -241,6 +299,9 @@ as long as it is useful for that, and delete it when you ask. We don't share it,
 with service providers that help us provide support (such as Discord itself), or if the
 law requires.
 
+**Our website.** Our website sets no cookies and has no analytics. The company that hosts it
+receives your IP address and standard technical details when you open a page.
+
 ## 5. Your choices and rights
 
 - **Delete everything Pity Sense keeps**: uninstall it (Windows Settings → Apps), then
@@ -248,7 +309,9 @@ law requires.
   reinstall can carry on.
 - **Stop Twitch**: *Disconnect* in the app, and remove access at
   https://www.twitch.tv/settings/connections.
-- **Never send the history link**: don't click *Check*. Until you do, it's never sent.
+- **Never send the history link**: don't click *Check*. Until you do, it's never sent. If you have,
+  switch off *Read the game's history by itself* (Settings → Detection): it's then sent only when
+  you click *Check*.
 - **Update checks** can't be switched off in this version: they keep Pity Sense safe and
   working with game updates.
 
@@ -271,8 +334,9 @@ us personal information, contact us and we will delete it.
 
 ## 7. Security
 
-Pity Sense's local server answers only this PC and only its own pages; the OBS password
-and Twitch token are encrypted for your Windows user; updates and game packs are checked
+Pity Sense's local server answers only this PC and only its own pages; the mod page, if you
+turn it on, answers only your home network and shows numbers only to browsers you let in. The
+OBS password and Twitch token are encrypted for your Windows user; updates and game packs are checked
 before they are used; logs and diagnostics have secrets removed. No software is perfectly
 secure, so keep Windows and your accounts protected too.
 
