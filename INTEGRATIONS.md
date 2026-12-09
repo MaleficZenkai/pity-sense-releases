@@ -76,6 +76,27 @@ from the name it read, `false` when the streamer answered). Plus `game`, `banner
 `game`, and `banners`: one entry per banner pulled on
 (`{ banner, bannerName, pulls, fourStars, fiveStars, won5050, lost5050 }`).
 
+### `guess_open`
+(added in v1, after 0.6.0-beta.6) A round of Guess the pity takes guesses: opened by the streamer or a mod, with the pull session, or
+again after a 5★. `guesses` (already in, when a closed round opens again), `from` and
+`hardPity` (the lowest and highest pull a guess can name), `command` (what viewers type, e.g. `"!guess"`), `game`, `banner`.
+
+### `guess_close`
+No new guesses. The round goes on until the 5★. `guesses`, `game`, `banner`.
+
+### `guess_end`
+The round is over. `reason`: `"won"`, `"unknown_pity"` (a 5★ came, but not at a pity that's
+known exactly) or `"session_over"`. When won: `winner` (the viewer's Twitch name), `guess`, `pity`,
+`exact`, `monthWins` (the winner's wins this month, this one included); else `null`, `null`, `null`,
+`false`, `0`. `guesses`, `game`, `banner`. If the 5★ is taken back later, Pity Sense takes the win
+back on its leaderboard; the feed doesn't send that.
+
+### `goal_progress`
+The streamer's goal moved, either way. `title`, `kind` (`"copies"` or `"save"`), `have`, `need`, `percent`, `done`, `game`.
+
+### `goal_done`
+The goal was reached. The same fields. Sent once, and again only if it was undone in between.
+
 ## Examples
 
 ### Streamer.bot (ready-made)
@@ -97,7 +118,14 @@ One action, pasted once — no WebSocket client to set up, no JSON to handle:
 | Soft pity reached | `%pity%` `%softPity%` `%hardPity%` `%guaranteed%` `%bannerName%` |
 | Pity changed | `%pity%` `%hardPity%` `%softPity%` `%guaranteed%` `%pullsAvailable%` `%bannerName%` |
 | Pull session started · ended | ended: `%pulls%` `%fourStars%` `%fiveStars%` `%won5050%` `%lost5050%` `%averagePity%` |
+| Guess the pity opened · closed | `%guesses%` `%bannerName%`, opened also: `%from%` `%hardPity%` `%command%` |
+| Guess the pity won | `%winner%` `%guess%` `%pity%` `%exact%` `%guesses%` `%monthWins%` `%bannerName%` |
+| Guess the pity: no winner | `%reason%` `%guesses%` `%bannerName%` |
+| Goal moved · Goal complete | `%title%` `%have%` `%need%` `%kind%` `%gameName%`, moved also: `%percent%` |
 | Connected · Disconnected | `%version%` |
+
+The triggers for Guess the pity and the goal came after 0.6.0-beta.6. If you pasted the code before that, paste it again;
+your own actions keep their triggers.
 
 Every trigger also has `%pitySenseEvent%` and `%pitySenseJson%` (the event as sent). Global
 variables for text sources and chat messages: `~pitySensePity~`, `~pitySenseHardPity~`,
