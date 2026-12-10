@@ -41,7 +41,7 @@ installed, it updates itself.
 4. **Open the Warp / Convene screen once**, any banner. That lets Pity Sense line itself up
    with your game.
 
-You can skip any step (*Skip setup*) and do it later from *Advanced*. Setup is asked only
+You can skip any step (*Skip setup*) and do it later from *Pity tools*. Setup is asked only
 once, even if Pity Sense later moves to another port.
 
 ## Streamlabs and other streaming apps
@@ -52,7 +52,7 @@ real edge, so 1280×720 or 3840×2160 look the same as 1920×1080. 1920×1080 (o
 size) is best.
 
 **Streamlabs Desktop, one click.** Open Streamlabs Desktop, then click *Add it for me*
-(setup's stream step, or *Settings → Streaming app → Set up / fix in Streamlabs*). Pity
+(setup's stream step, or *Settings → Your stream → Set up / fix in Streamlabs*). Pity
 Sense adds a **Pity Sense** browser source to your game scenes, on top and full size, and
 checks that Streamlabs shows it. It talks to Streamlabs on your PC only, and usually needs
 nothing from you. If Streamlabs only lets apps in with its **API token**, Pity Sense asks
@@ -103,11 +103,17 @@ only looks for Pity Sense on this PC.
 - **My 5★s** — every 5★ Pity Sense knows, newest first, with the pity it took and its 50/50.
   Under the list is a link for a Just Chatting or BRB scene: your newest 5★s on stream.
 - **Overlay** — how the overlay looks on stream (see *The Overlay screen*).
-- **Settings** — Overlay (viewers' language, moments), Detection (including *Game
-  capture*, below), Streaming app (OBS Studio and Streamlabs), Twitch extras,
-  Streamer.bot & other tools, and App (panel language, *Start Pity Sense with Windows*,
-  beta updates, Report a problem, Save diagnostics, and **About**).
-- **Advanced** — the full panel: fix the numbers, the game's history check, setup checklist.
+- **Settings** — short on purpose: **Your stream** (OBS Studio or Streamlabs, *Check my
+  stream*, the overlay's look), **Counting**, **Twitch and chat**, **5★ clips** and **App**
+  (panel language, *Start Pity Sense with Windows*, updates, and Help: *Report a problem*,
+  *Send feedback*, *Setup checklist*). Everything most streamers never need is in one fold
+  at the bottom, **Advanced settings**, closed until you open it: Detection (including *Game
+  capture*, below), more for your streaming app (scenes, the OBS dock), more for Twitch and
+  chat (voting time, a bot account, Channel Points, each command), the Mod page,
+  Streamer.bot & other tools, Shortcuts, Backups and moving to a new PC, and Help and testing (PC
+  check, diagnostics, test versions). Its row says *Changed by you: N* when you changed any
+  of them. **About** is last.
+- **Pity tools** — the full panel: fix the numbers, the game's history check, setup checklist.
 
 Under the menu, **Game · Stream · Twitch** show what Pity Sense is connected to (click for
 details): *Stream* says **Overlay showing** whenever your overlay is up in any streaming
@@ -117,9 +123,9 @@ app, or *OBS connected*. A running pull session shows there too.
 menu. If Pity Sense has several notices for you (a full disk, a taken port…), they fold into
 one line at the top — *3 notices · Show* — so Live stays in view; each one has the button it
 mentions (*Restart*, *Check for updates*). The **gear** at the top right opens Settings (the overlay's look and the rest of the
-Overlay screen, plus the panel's language); *Advanced* at its bottom opens the full panel
+Overlay screen, plus the panel's language); *Pity tools, pull log, all settings and help* at its bottom opens the full panel
 with its own tabs (Live · Pull log · Settings) and a *Back* button. Where this guide says
-*Settings → …*, that's the side menu's Settings — in the compact layout, gear → *Advanced*
+*Settings → …*, that's the side menu's Settings — in the compact layout, gear → *Pity tools, pull log, all settings and help*
 → *Settings*.
 
 ## The main screen (Live)
@@ -150,12 +156,15 @@ showed any numbers. The numbers stay blank (–) until it runs.
   Until you pick a corner, the card sits in **each game's best spot**: the top corner that
   covers least of the game's own buttons (top left in Star Rail, top right in Wuthering
   Waves). Pick one and it stays there in every game; *Use each game's best spot* goes back.
-- **5★ and 4★ moments** (they land right beside the card, never over the game's own
-  reveal), **Pity label** (a small "Pity" by the number, on by default), **Recap when you
-  finish**, **Someone else's account** (pulling for a viewer: nothing is counted) and
-  **5★ sound** — a short chime when a 5★ lands, off by default, with its own volume and a
-  *Play* button. It plays through your PC's sound, so your stream hears it with your
-  desktop audio.
+- **Show the card** (always, or only while pulling), **5★ and 4★ moments** (they land right
+  beside the card, never over the game's own reveal), **Recap when you finish**, **Someone
+  else's account** (pulling for a viewer: nothing is counted) and **5★ sound** — a short
+  chime when a 5★ lands, off by default, with its own volume and a *Play* button. It plays
+  through your PC's sound, so your stream hears it with your desktop audio. Then the
+  **Viewers' language**.
+- **More overlay options** (folded, under those): **Pity label** (a small "Pity" by the
+  number, on by default), **Big & simple** (only the pity and the 50/50, larger),
+  **Today's 5★ under the card** and the **!pity reminder**.
 - In a normal window, a **preview** of the card as your viewers see it — your real
   numbers, in their language — and whether it's **on your stream now**.
 - **Twitch** (connect or change it) and **Test it on stream** (a pretend pull with your
@@ -168,7 +177,7 @@ and what your next 5★ will be (50/50, 75/25 or guaranteed). After an update, a
 *What's new* note sits at the top of Live until you click *Got it*.
 
 ## About, help and the legal texts
-*Settings → App → About* (compact layout: gear → *Advanced* → *Settings*): the version,
+*Settings → About* (compact layout: gear → *Pity tools, pull log, all settings and help* → *Settings*): the version,
 **Get help (Discord)**, this **User guide**, and the **Terms of Use**, **Privacy Policy**
 and **Licences**, which open inside the app (in English; a note says so in other
 languages).
@@ -297,18 +306,18 @@ from how the game's screens are described and tested on pictures we drew. So:
   **Your chosen 5★** to *Not chosen*, then pick again (picking the same one again changes nothing).
 - The Beginners' Wish has 20 pulls and no guaranteed 5★, so nothing on it is shown as certain.
 
-If something isn't recognised, Settings → Detection → **Check detection** shows which of the Wish screen's marks
+If something isn't recognised, Settings → Advanced settings → Detection → **What Pity Sense sees** (*Check it*) shows which of the Wish screen's marks
 Pity Sense finds, and **Save this for a report** keeps that picture for a problem report.
 
 ## Fixing a number
-*Advanced → Fix the numbers* (compact layout: gear → *Advanced*) lets you set the pity, the
+*Pity tools → Fix the numbers* (compact layout: gear → *Pity tools, pull log, all settings and help*) lets you set the pity, the
 50/50, add or remove pulls, and **Undo**
 takes back the last change. Every change is kept in a log (the Pull log tab) so you can
 always see where a number came from. You can export the whole history as a spreadsheet.
 
 ## Putting back an earlier day
 
-Settings → App → **See earlier days**. Pity Sense keeps a copy of your numbers for each of the
+Settings → Advanced settings → Backups and moving to a new PC → **See earlier days**. Pity Sense keeps a copy of your numbers for each of the
 last 14 days it ran. Each copy shows your pity then and now. **Use this day** first shows exactly what would
 change: the pulls, 5★s, 50/50 answers and pity, per banner. Nothing changes until you confirm. A copy of
 what you have now is kept, and **Undo** takes it back. Pulls you made since that day are then
@@ -317,17 +326,17 @@ profile was in use is only for that profile.
 
 ## Moving to a new PC
 
-1. On the old PC: Settings → App → **Save a moving file**. It holds your numbers, pull history,
+1. On the old PC: Settings → Advanced settings → Backups and moving to a new PC → **Save a moving file**. It holds your numbers, pull history,
    profiles and settings. It never holds your Twitch login, your OBS password, your game UID or the
    link to the game's history. You can lock it with a password. Keep that password safe: nobody can open the
    file without it, and we can't recover it. A locked file needs this version of Pity Sense or a newer one.
-2. Copy the file to the new PC, and there choose Settings → App → **Open a moving file**. You see
+2. Copy the file to the new PC, and there choose Settings → Advanced settings → Backups and moving to a new PC → **Open a moving file**. You see
    what's in it before anything changes.
 3. **Replace with this**. What was on that PC is kept first: **Undo**, or *Put everything back* in
    Earlier days, brings it back.
 4. Connect Twitch and your streaming app again, and check the game's history once.
 
-**A moving file every week.** Settings → App → *A moving file every week* saves one by itself in a folder you pick
+**A moving file every week.** Settings → Advanced settings → Backups and moving to a new PC → *A moving file every week* saves one by itself in a folder you pick
 (another drive, a stick, a synced folder). It's off until you pick one. It waits while you're live or in a pull
 session, keeps the newest 4, and Settings says when the last one was saved or what went wrong.
 
@@ -338,7 +347,7 @@ test versions by itself and says so. You can go back to the last version that ra
 wait for the next full release, or keep getting test versions. Your numbers stay.
 
 ## Check against the game's own history
-*Advanced → Fix the numbers → Check with the game's own history…* First open the pull history
+*Pity tools → Fix the numbers → Check with the game's own history…* First open the pull history
 in the game (Star Rail: **Warp → Records**; Wuthering Waves: **Convene → History**), any
 banner. Pity Sense then shows, per banner, the game's pity and 50/50 next to its own and
 offers **Use the game's numbers** if they differ (Undo takes it back).
@@ -356,7 +365,8 @@ in-game browser's own log; if the address isn't there, it tells you rather than 
 further.
 
 Once a check has worked, Pity Sense also uses the game's history **by itself**
-(*Settings → Detection → Read the game's history by itself*, on), always as an offer — it never changes your numbers on its own:
+(*Settings → Advanced settings → Detection → Read the game's history by itself*, on). It offers what it finds, with one
+exception: a pull Pity Sense counted that the game's records show never happened (see *After your stream*):
 - **While you were away.** When it starts, it reads the history and offers to add the pulls
   Pity Sense never counted (made while it was closed, or on your phone): *"20 pulls made while
   Pity Sense wasn't counting — Add them?"* Each 5★ among them gets its pity and its 50/50 from
@@ -370,12 +380,18 @@ Once a check has worked, Pity Sense also uses the game's history **by itself**
   Sense can't see your streaming app (the history takes a
   while to show new pulls), it checks quietly. If anything differs you'll see *"The game's
   history differs from Pity Sense"* with *Use the game's numbers* or *Leave it*.
+  The one thing it fixes by itself: a pull it counted that the game's records show never
+  happened (for example a flash it took for a pull). It only does this when it's certain: the
+  records already show the pulls you made after that one, including your last, and nothing else
+  differs. The dock then says *"Matched to Honkai: Star Rail's own records after your pulls:
+  Character Warp, pity 62 → 61. Undo puts it back."* and **Undo** puts it back. If your last
+  pull isn't in the records yet, the history may just be late, so it only offers.
 - **"Also count the pulls from just before?"** Starting a pull session right after pulls
   were seen with none running asks whether to count those too. And while a pull waits for
   that answer, Live offers to start a session so the next ones count.
 
 ## Pull history files (UIGF, SRGF)
-*Advanced → Fix the numbers*: **Import a pull history file…** reads a file from another
+*Pity tools → Fix the numbers*: **Import a pull history file…** reads a file from another
 tracker; **Save the pull history as a file** writes one.
 - **Star Rail:** [UIGF v4](https://uigf.org/en/standards/uigf.html) (v4.0–v4.2, the Star Rail
   part) and the older [SRGF v1.0](https://uigf.org/en/standards/srgf.html). Saving writes UIGF
@@ -408,7 +424,7 @@ named for the game, else whichever capture shows the Warp or Convene screen (a G
 on *any fullscreen application*, a Display Capture…). It remembers the one it found, and
 tries the game window again every few minutes.
 
-**Game capture** (*Settings → Detection*, or **Pick the capture** on that note) shows what
+**Game capture** (*Settings → Advanced settings → Detection*, or **Pick the capture** on that note) shows what
 it's doing and lets you choose:
 - **Automatic (recommended)** — finds it by itself, as above.
 - Each of your OBS **Game, Window and Display Captures**, with what kind it is and, when Pity
@@ -421,7 +437,7 @@ capture, or ahead of time; *Automatic* hands the choice back. Running Pity Sense
 administrator (like the game) also works, without OBS.
 
 ## Twitch extras (optional, all off by default)
-Settings → Twitch extras → **Connect Twitch**. Pity Sense shows a short code:
+Settings → Twitch and chat → **Connect Twitch**. Pity Sense shows a short code:
 1. Click **Open twitch.tv/activate** (it opens in your browser), or go to
    **twitch.tv/activate** yourself.
 2. Sign in to Twitch if it asks, enter the code (**Copy** puts it on your clipboard; it may
@@ -445,7 +461,7 @@ Then you can switch on:
 - **Auto clips** of 5★ moments (only while live).
 
 ### Chat
-Settings → **Chat** (no Affiliate needed for any of it):
+Settings → **Twitch and chat** (no Affiliate needed for any of it; who chat speaks as, each command and the leaderboard's past months are in Advanced settings → Twitch and chat):
 - **Chat as**: replies come from your own account, or sign in a **bot account** with the same
   short code (do it in a private window, signed in to Twitch as the bot). Make the bot a mod
   in your channel (`/mod botname`) so slow mode never holds its replies. If Twitch ends the
@@ -454,7 +470,7 @@ Settings → **Chat** (no Affiliate needed for any of it):
   per round; when the 5★ lands, the closest wins (a tie: the one who guessed first), shown on
   the card for a few seconds and said in chat. `!guesses` shows this month's race: it starts over on
   the 1st, by your PC's clock, and a win counts for the month its 5★ landed in. `!guesses last` is the
-  month before, `!guesses all` of all time; the past months are in Settings → Chat. A round opens
+  month before, `!guesses all` of all time; the past months are in Settings → Advanced settings → Twitch and chat. A round opens
   with each pull session (you can switch that off) or with **Open a round**; mods can type
   `!guess open`, `!guess close` or `!guess reset`. A 10-pull whose order wasn't seen has no
   exact pity, so that round has no winner.
@@ -480,11 +496,11 @@ Settings → **Chat** (no Affiliate needed for any of it):
   A wrong `!won` is put right by `!other`.
   One 5★ is asked about at a time, so two mods answering together never settle the next one.
 
-**Guess the pity with Channel Points** (Twitch Affiliates and Partners): *Settings → Chat → Also guess with Channel Points*. Twitch asks you for one more permission when you switch it on. Pity Sense then makes a reward called "Guess the pity" that's open while a round is. Viewers redeem it and type a number; `!guess` stays free, and one person has one guess a round either way. Points go back when a guess is too late, isn't a number in range or is a second one, and when a round is called off. They're taken 10 minutes after a round is decided. Switching this off, disconnecting Twitch and quitting Pity Sense close the reward first, take what's decided and give everything else back. If Pity Sense crashes, the PC goes off or Twitch doesn't answer, the reward stays open on Twitch until the next start: points spent meanwhile go back then, and you can pause the reward on Twitch yourself at any time.
+**Guess the pity with Channel Points** (Twitch Affiliates and Partners): *Settings → Advanced settings → Twitch and chat → Also guess with Channel Points*. Twitch asks you for one more permission when you switch it on. Pity Sense then makes a reward called "Guess the pity" that's open while a round is. Viewers redeem it and type a number; `!guess` stays free, and one person has one guess a round either way. Points go back when a guess is too late, isn't a number in range or is a second one, and when a round is called off. They're taken 10 minutes after a round is decided. Switching this off, disconnecting Twitch and quitting Pity Sense close the reward first, take what's decided and give everything else back. If Pity Sense crashes, the PC goes off or Twitch doesn't answer, the reward stays open on Twitch until the next start: points spent meanwhile go back then, and you can pause the reward on Twitch yourself at any time.
 
 ### The mod page
 
-Settings → Mod page shows your live pity on a phone in your home, with an Undo for the last pull and the 50/50 answer. It's for someone at home with you, or your own phone. Mods somewhere else use the chat commands.
+Settings → Advanced settings → Mod page shows your live pity on a phone in your home, with an Undo for the last pull and the 50/50 answer. It's for someone at home with you, or your own phone. Mods somewhere else use the chat commands.
 
 1. Click **Turn on…** and read the question. Use it only on your own network at home.
 2. Type the mod's name, choose what they can do and for how long, and click **Make their link**.
@@ -495,7 +511,7 @@ Each link works in one browser. Everything a mod does shows their name on Live a
 If Windows treats your home network as public, the page stays off: in Windows Settings → Network & internet → your connection, choose Private network first.
 
 ## Languages
-**Your viewers' language** — Settings → Overlay → **Viewers' language**: the overlay, the
+**Your viewers' language** — the **Overlay** screen → **Viewers' language**: the overlay, the
 session recap and the chat replies in English, Español, Português (Brasil), Français,
 Deutsch, 日本語, 한국어 or 简体中文.
 
@@ -509,7 +525,7 @@ the "What's new" notes and the occasional notice sent from the developer.
 game language, and the banner's title and 5★ names are read in the game's own: Japanese,
 Korean, Simplified and Traditional Chinese, German, Spanish, French, Portuguese and Thai in
 Honkai: Star Rail and Wuthering Waves, and Indonesian, Russian and Vietnamese in Honkai: Star Rail. Pity Sense finds the
-language on the banner screen; Settings → Detection → **Game text language** shows it and lets
+language on the banner screen; Settings → Advanced settings → Detection → **Game text language** shows it and lets
 you pick another. Names show on stream in English. What can't be read for sure is asked:
 - **A featured 5★'s name:** pick it from the list (as your game writes it). It's remembered for that banner.
 - **Which banner a pull was on:** the pull waits until you say. It's asked once per banner title: one answer counts
@@ -519,7 +535,7 @@ you pick another. Names show on stream in English. What can't be read for sure i
 Genshin Impact and Zenless Zone Zero are read in English only so far. In another language their pulls are still counted, and Pity Sense asks what it can't read.
 
 ## Integrations (Streamer.bot, Stream Deck, custom alerts)
-**Streamer.bot**, ready-made: Settings → **Streamer.bot & other tools** → **Copy the
+**Streamer.bot**, ready-made: Settings → Advanced settings → **Streamer.bot & other tools** → **Copy the
 Streamer.bot code**, then follow the four steps shown there (about a minute). You get
 triggers like *5★ pulled*, *50/50 lost* and *Soft pity reached* for alerts, sounds and scene
 changes, plus variables such as `~pitySensePity~` for chat messages and text sources.
@@ -532,7 +548,7 @@ Nothing leaves your PC, and nothing a program sends can change your numbers.
 ## Updates
 Pity Sense checks for updates when it starts and every six hours while running. When one is
 ready, a bar at the top says *Restart now*. After an update, *What's new* shows what
-changed. Settings → App → *Get test versions first (beta)* gives you new versions a few
+changed. Settings → Advanced settings → Help and testing → *Get test versions first* gives you new versions a few
 days early.
 
 New characters, weapons and banners usually arrive without an update at all: Pity Sense
@@ -545,13 +561,13 @@ No account, no ads, no analytics. The full [privacy policy](https://github.com/M
 also come with the app (in `resources\web\legal` inside its install folder).
 - **Your numbers, pull history, pull pictures and settings** are files in
   `%APPDATA%\Pity Sense`, with daily backups. Nothing about your pulls is sent anywhere.
-- **Pull recordings** (Settings → Detection → *Save a video of each pull*) are off by
+- **Pull recordings** (Settings → Advanced settings → Detection → *Save a video of each pull*) are off by
   default and stay on your PC.
 - **Sent over the internet:** the update check (GitHub, at start and every 6 hours), the
   game-pack fetch (GitHub, hourly), Twitch calls if you connected Twitch, and — only when
   you click *Check* — the game's history address to the game's own official server (once a
   check has worked, also by itself at start, around pull sessions and after a stream; *Read the game's
-  history by itself* in Settings → Detection turns that off).
+  history by itself* in Settings → Advanced settings → Detection turns that off).
 - **Report a problem** and **Send feedback** only make a file on your PC. You see every
   part of it before it's saved (passwords, logins, the game's history link, your Windows
   user name and folders are taken out). *Include the last 3 minutes* is on by default: what
@@ -578,7 +594,7 @@ pull was counted wrong: **Report a problem** (Settings → App, the pull log's *
 wrong with this pull*, the tray menu, or the button on an error note). Say in a few words
 what happened; Pity Sense adds the last 3 minutes of what it read (numbers only) so we can
 replay exactly what went wrong, shows you everything in the file, saves it, and opens our
-Discord's #bug-reports so you can drag it in. Settings → App → **Save diagnostics** makes a
+Discord's #bug-reports so you can drag it in. Settings → Advanced settings → Help and testing → **Save diagnostics** makes a
 file with Pity Sense's version, settings and recent logs (passwords and logins left out) if
 someone asks for one. Ask for help on the Pity Sense Discord: https://discord.gg/EgxNcPzcWs
 
