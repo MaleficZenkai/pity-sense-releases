@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 9 December 2026*
+*Last updated: 10 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -138,15 +138,18 @@ that opens **your** pull history for about a day. When you click *Check*, and fr
 itself for that game, to see whether pulls are missing, Pity Sense does the steps below. By itself
 means: when Pity Sense starts (and when your passes show that pulls were made while it was closed),
 when you start a pull session, when you put an earlier day back, and about 30 minutes after your
-stream ends (or after a pull session, if it can't see your stream). Settings → Detection → *Read the
-game's history by itself* switches all of that off; then it happens only when you click *Check*.
+stream ends (or after a pull session, if it can't see your stream). Settings → Advanced settings →
+Detection → *Read the game's history by itself* switches all of that off; then it happens only when
+you click *Check*.
 Pity Sense:
 
 1. reads those files of the game to find the link, and nothing else of the game;
 2. sends the link's details to **the publisher's official history server only**: the same
    request the game's history page makes, one at a time;
 3. uses the records that come back (item, rarity, time) to work out your pity and 50/50,
-   and shows them next to Pity Sense's own numbers.
+   and shows them next to Pity Sense's own numbers. After a pull session or your stream, if the
+   records show for certain that a pull Pity Sense counted never happened, it takes that pull out
+   by itself and says so (Undo puts it back); anything less certain is only offered to you.
 
 The files it reads and the server it asks, game by game:
 
@@ -310,7 +313,7 @@ receives your IP address and standard technical details when you open a page.
 - **Stop Twitch**: *Disconnect* in the app, and remove access at
   https://www.twitch.tv/settings/connections.
 - **Never send the history link**: don't click *Check*. Until you do, it's never sent. If you have,
-  switch off *Read the game's history by itself* (Settings → Detection): it's then sent only when
+  switch off *Read the game's history by itself* (Settings → Advanced settings → Detection): it's then sent only when
   you click *Check*.
 - **Update checks** can't be switched off in this version: they keep Pity Sense safe and
   working with game updates.
