@@ -49,21 +49,28 @@ subscriber.
 | `pullsAvailable` | pulls the streamer can afford, read off the game's counters, or `null` |
 | `session` | `{ active, pulls, fourStars, fiveStars, won5050, lost5050 }` |
 | `lifetime` | `{ pulls, fiveStars, won5050, lost5050 }` |
-| `lastFiveStar` | `{ name, pity, outcome, at }` or `null` |
+| `lastFiveStar` | `{ name, pity, pityText, outcome, at }` or `null` (`pity`: exact only; `pityText` as shown, e.g. `"12+"` or `"61–70"`) |
 | `paused` | `true` while "pulling on someone else's account" is ticked |
 | `viewers` | `"frozen"` / `"hidden"` while the streamer holds the live numbers back from viewers, else `null` (the `!pity` paste then answers "The live numbers are paused on stream for now.") |
 
 ### `session_start`
-`game`, `banner`.
+`game`, `banner`. A session that starts by itself when the pull screen shows (the usual, from
+0.6.0-beta.9) sends this at its first pull, not on sight: one where nothing was pulled ends
+without a word — no `session_start`, no `session_end`. Every `session_start` has its `session_end`.
 
 ### `pull`
 A pull (single or 10) was counted. `pulls` (1 or 10), `fourStars`, `fiveStars`, `exact`
 (every card read; `false` when some were unreadable), `source` (`"detector"` or
-`"manual"`), `pityBefore`, `pity` (after), `game`, `banner`.
+`"manual"`), `pityBefore`, `pity` (after), `game`, `banner`. Where the pity isn't known exactly
+(pulls from before Pity Sense, or a 10-pull whose order wasn't seen), `pityBefore` and `pity`
+count only what Pity Sense saw: show `pityBeforeText` and `pityText` instead (`"10+"`, `"40–49"`,
+`"?"`, or the number when it's exact). `pityKnown`: `false` while the pity after isn't known
+exactly. (`pityText`, `pityBeforeText`, `pityKnown` added after 0.6.0-beta.8.)
 
 ### `five_star`
 One per 5★ in a pull. `name` (or `null` if it couldn't be read), `pity` (the pity it
-landed at, or `null` if unknown), `outcome`: `"pending"` (50/50 not decided yet),
+landed at, or `null` if it isn't known exactly), `pityText` (the pity as Pity Sense shows it:
+`"74"`, `"12+"` when it's only at least that, `"61–70"` when it's a range; `null` if unknown), `outcome`: `"pending"` (50/50 not decided yet),
 `"won"`, `"lost"`, `"guaranteed"`, `"featured"` (banners with no 50/50), `"standard"`.
 Plus `game`, `banner`.
 
@@ -77,8 +84,8 @@ from the name it read, `false` when the streamer answered). Plus `game`, `banner
 (`{ banner, bannerName, pulls, fourStars, fiveStars, won5050, lost5050 }`).
 
 ### `guess_open`
-(added in v1, after 0.6.0-beta.6) A round of Guess the pity takes guesses: opened by the streamer or a mod, with the pull session, or
-again after a 5★. `guesses` (already in, when a closed round opens again), `from` and
+(added in v1, after 0.6.0-beta.6) A round of Guess the pity takes guesses: opened by the streamer or a mod, with the pull session (at its first pull
+when it started by itself), or again after a 5★. `guesses` (already in, when a closed round opens again), `from` and
 `hardPity` (the lowest and highest pull a guess can name), `command` (what viewers type, e.g. `"!guess"`), `game`, `banner`.
 
 ### `guess_close`
@@ -112,17 +119,21 @@ One action, pasted once — no WebSocket client to set up, no JSON to handle:
 
 | trigger | arguments for your sub-actions |
 |---|---|
-| 5★ pulled | `%name%` `%pity%` `%outcome%` `%bannerName%` `%gameName%` |
+| 5★ pulled | `%name%` `%pity%` `%pityText%` `%outcome%` `%bannerName%` `%gameName%` |
 | 50/50 won · 50/50 lost | `%name%` `%bannerName%` `%gameName%` `%byName%` |
-| Pull counted | `%pulls%` `%fourStars%` `%fiveStars%` `%pityBefore%` `%pity%` `%bannerName%` |
+| Pull counted | `%pulls%` `%fourStars%` `%fiveStars%` `%pityBefore%` `%pity%` `%pityText%` `%pityBeforeText%` `%pityKnown%` `%bannerName%` |
 | Soft pity reached | `%pity%` `%softPity%` `%hardPity%` `%guaranteed%` `%bannerName%` |
-| Pity changed | `%pity%` `%hardPity%` `%softPity%` `%guaranteed%` `%pullsAvailable%` `%bannerName%` |
+| Pity changed | `%pity%` `%pityText%` `%pityKnown%` `%hardPity%` `%softPity%` `%guaranteed%` `%pullsAvailable%` `%bannerName%` |
 | Pull session started · ended | ended: `%pulls%` `%fourStars%` `%fiveStars%` `%won5050%` `%lost5050%` `%averagePity%` |
 | Guess the pity opened · closed | `%guesses%` `%bannerName%`, opened also: `%from%` `%hardPity%` `%command%` |
 | Guess the pity won | `%winner%` `%guess%` `%pity%` `%exact%` `%guesses%` `%monthWins%` `%bannerName%` |
 | Guess the pity: no winner | `%reason%` `%guesses%` `%bannerName%` |
 | Goal moved · Goal complete | `%title%` `%have%` `%need%` `%kind%` `%gameName%`, moved also: `%percent%` |
 | Connected · Disconnected | `%version%` |
+
+A pity (`%pity%`, `%pityBefore%`, `~pitySensePity~`) is a number when Pity Sense knows it exactly, and otherwise the text
+it shows: `12+` (at least: pulls from before Pity Sense), `40–49` (a range) or `?` — never `0` for one it doesn't know
+(before 0.6.0-beta.9 the action turned those into `0` or the bare lower number: paste the code again).
 
 The triggers for Guess the pity and the goal came after 0.6.0-beta.6. If you pasted the code before that, paste it again;
 your own actions keep their triggers.
