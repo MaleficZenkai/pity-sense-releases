@@ -35,6 +35,9 @@
 //   pitySenseGame, pitySensePullsAvailable, pitySenseSessionPulls, pitySenseSessionFiveStars,
 //   pitySenseLastFiveStar, pitySenseConnected
 //   e.g. in a Twitch "Send Message" sub-action: Pity ~pitySensePity~/~pitySenseHardPity~
+// A pity (%pity%, %pityBefore%, ~pitySensePity~) is a number when Pity Sense knows it exactly, else the text it shows:
+// "12+" (at least: pulls from before Pity Sense), "40–49" (a range), "?" — never 0 for one it doesn't know.
+// %pityText% always has the text; %pityKnown% is false while it isn't known exactly.
 //
 // Feed reference: https://github.com/MaleficZenkai/pity-sense-releases/blob/main/INTEGRATIONS.md
 
@@ -94,7 +97,7 @@ public class CPHInline
     {
         Start();
         bool on = CPH.GetGlobalVar<bool>("pitySenseConnected", false);
-        CPH.LogInfo(on ? "[Pity Sense] connected — pity " + CPH.GetGlobalVar<int>("pitySensePity", false) : "[Pity Sense] not connected yet — is the Pity Sense app open?");
+        CPH.LogInfo(on ? "[Pity Sense] connected — pity " + CPH.GetGlobalVar<object>("pitySensePity", false) : "[Pity Sense] not connected yet — is the Pity Sense app open?");
         return true;
     }
 
@@ -205,12 +208,14 @@ public class CPHInline
                 if (e.ContainsKey("ready") && !Bool(e, "ready")) return false;
                 Common(e, args);
                 int pity = Int(e, "pity"), soft = Int(e, "softPity");
-                args["pity"] = pity; args["hardPity"] = Int(e, "hardPity"); args["softPity"] = soft;
+                // (pity as shown — "12+" where it isn't known yet, "40–49" a range: never as if exact. The number: soft pity below)
+                args["pity"] = Shown(Get(e, "pity"), Str(e, "pityText")); args["pityText"] = Str(e, "pityText"); args["pityKnown"] = Bool(e, "pityKnown");
+                args["hardPity"] = Int(e, "hardPity"); args["softPity"] = soft;
                 args["guaranteed"] = Bool(e, "guaranteed");
                 args["pullsAvailable"] = Str(e, "pullsAvailable");
                 args["paused"] = Bool(e, "paused");
                 var s = Obj(e, "session");
-                CPH.SetGlobalVar("pitySensePity", pity, false);
+                CPH.SetGlobalVar("pitySensePity", args["pity"], false);
                 CPH.SetGlobalVar("pitySenseHardPity", Int(e, "hardPity"), false);
                 CPH.SetGlobalVar("pitySenseSoftPity", soft, false);
                 CPH.SetGlobalVar("pitySenseGuaranteed", Bool(e, "guaranteed"), false);
@@ -232,14 +237,17 @@ public class CPHInline
             case "pull":
                 Common(e, args);
                 args["pulls"] = Int(e, "pulls"); args["fourStars"] = Int(e, "fourStars"); args["fiveStars"] = Int(e, "fiveStars");
-                args["pityBefore"] = Int(e, "pityBefore"); args["pity"] = Int(e, "pity");
+                args["pityBefore"] = Shown(Get(e, "pityBefore"), Str(e, "pityBeforeText")); args["pity"] = Shown(Get(e, "pity"), Str(e, "pityText"));
+                args["pityText"] = Str(e, "pityText"); args["pityBeforeText"] = Str(e, "pityBeforeText"); args["pityKnown"] = Bool(e, "pityKnown");
                 args["exact"] = Bool(e, "exact"); args["source"] = Str(e, "source");
                 Fire("pitysense_pull", type, raw, args);
                 return false;
 
             case "five_star":
                 Common(e, args);
-                args["name"] = Str(e, "name"); args["pity"] = Int(e, "pity"); args["outcome"] = Str(e, "outcome");
+                // (pity: the number when it's exact, else as shown — "12+" or "61–70"; never 0 for one that isn't known)
+                args["name"] = Str(e, "name"); args["pity"] = Shown(Get(e, "pity"), Str(e, "pityText")); args["pityText"] = Str(e, "pityText");
+                args["outcome"] = Str(e, "outcome");
                 Fire("pitysense_five_star", type, raw, args);
                 return false;
 
@@ -327,6 +335,17 @@ public class CPHInline
         return v as string ?? "";
     }
     static int Int(Dictionary<string, object> o, string k) { object v = Get(o, k); return v is double ? (int)Math.Round((double)v) : 0; }
+    // [r6-a] A pity to show: the number when it is the one shown (exact), else the text Pity Sense shows ("12+", "40–49", "?").
+    // Never an unknown one as 0.
+    static object Shown(object v, string text)
+    {
+        if (v is double)
+        {
+            int n = (int)Math.Round((double)v);
+            if (text == "" || text == n.ToString()) return n;
+        }
+        return text != "" ? text : "?";
+    }
     static bool Bool(Dictionary<string, object> o, string k) { object v = Get(o, k); return v is bool && (bool)v; }
 }
 
