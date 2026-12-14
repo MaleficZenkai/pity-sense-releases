@@ -61,7 +61,9 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **The mod page**, only if you turn it on: for each mod you make a link for (at most 12), the name you type, what they may do, when their access ends, when they last opened it, a scrambled copy (a hash) of their link and the public key of the browser that opened it; the last 100 things that happened (a name, what, and when), in `mod-links.json`. Also this PC's address on your home network and whether the page comes back after a restart (`modPage` in `app-settings.json`), and the page's own secret key, encrypted with DPAPI | So only the browsers you let in can open it, and you can see who did what | A mod: until their access ends (12 hours, 7 days or 30 days) or you end it. The list of what happened: until newer ones push it out or you delete the file. The key: until you end everyone's access (a new one replaces it) or delete the settings. If the key can't be encrypted, links work only until Pity Sense closes, and none of this is saved except the address |
 | **The weekly moving file**, only if you turn it on: the folder you picked, when the last file was saved and its name, and its password, if you set one, encrypted with DPAPI (`weekly` in `app-settings.json`) | To save the file each week | Until you delete the settings; the password until you take it off. If it can't be encrypted, a password can't be set |
 | **How Pity Sense ran** (`crash-guard.json`): for the last 8 versions, when each run started (at most 60 runs), how long it lasted, whether it crashed, and the place in our own code if a crash named one | So a test version that keeps crashing on this PC is paused: no test version installs itself until you say so, or a fix or a full release is out | Until newer versions and runs replace it, or you delete it. It never leaves your PC, except as the crash note below |
-| **Your tester code's secret key**, only if you turn on *Add a crash note to my problem reports*, encrypted with DPAPI | To sign the crash note (section 4) | Deleted when you turn it off |
+| **Your tester ID**: 8 random letters and digits made on this PC the first time a report or *Get help* needs it (`testerId` in `app-settings.json`). It isn't made from anything about you or your PC | So the reports you send can be told apart and we can reply about them; *Get help* shows it | Until you delete the settings (a new one is made then) |
+| **Whether Pity Sense asked how your first stream went**, and whether you answered or said no thanks (`survey` in `app-settings.json`) | So it asks only once | Until you delete the settings |
+| **Your crash note code's secret key**, only if you turn on *Add a crash note to my problem reports*, encrypted with DPAPI | To sign the crash note (section 4) | Deleted when you turn it off |
 | **The overlay file** (`overlay\Pity Sense overlay.html`), which your streaming app shows | So the overlay keeps working even if Pity Sense starts after your streaming app | Rewritten when it changes |
 | **OBS docks you paired** (*Add as OBS dock*): a scrambled copy (a hash) of each dock's key, at most 4 | So Pity Sense inside OBS stays signed in | 180 days, or until you choose *Remove the OBS docks* |
 | The Wuthering Waves folder, if you choose it for the history check; window size and place; update channel; the app's local address | App settings (`app-settings.json`) | Until you delete them |
@@ -255,6 +257,7 @@ pitysensesupport@gmail.com, so you can attach the file and send it. Pity Sense d
 or send anything itself: the file reaches us only if you send that email. A problem report contains:
 
 - what you typed (what happened, what you expected) and, if you give it, your Discord name;
+- your *tester ID* (section 1), so we can tell your reports apart and reply about them;
 - the version and build of Pity Sense, your Windows version, language and the panel's size;
 - the pull you picked, if any (when it was, the banner, the cards and the pity before and
   after), and what the tracker was doing (game, banner, capture shape, speed, its health
@@ -271,9 +274,9 @@ or send anything itself: the file reaches us only if you send that email. A prob
 - **only if you turned on** *Add a crash note to my problem reports* (Settings → Advanced
   settings → Help and testing, test versions only, off by default), a *crash note*: for the last 4 versions that ran here, the day
   each first ran and, for its first 72 hours, how many runs there were and how they ended, whole
-  hours in all, and places in our own code; plus a random *tester code*, the same in each of
+  hours in all, and places in our own code; plus a random *crash note code*, the same in each of
   your notes until you turn it off. It has no name, folder, log line or time of day. We use it to see
-  whether a test version crashes for many testers; if you give us your tester code, we also
+  whether a test version crashes for many testers; if you give us your crash note code, we also
   know which notes are yours;
 - **unless you untick it** (it's ticked when the dialog opens), *the last 3 minutes*: what
   the tracker read from the game, as numbers only (no pictures or sound), and the readings
@@ -282,10 +285,17 @@ or send anything itself: the file reaches us only if you send that email. A prob
   picture of your game, plus the pictures saved with the pull you picked. You see each one
   and can leave any of them out. **They can show whatever was on screen**, for example your
   game, your in-game name, chat or other windows. Pity Sense blacks out the bottom corners
-  of the game picture, where the games print your UID, but check the pictures yourself.
+  of the game picture, where the games print your UID, but check the pictures yourself;
+- **only if you tick it** (offered only when Pity Sense recorded the pull you picked, with
+  *pull recordings* on), *the video of that pull*: the game window as Pity Sense recorded it,
+  which can show your in-game name and anything else in the game's window.
 
-Feedback contains your rating, what you wrote, your Discord name if you give it, and the
-version, build and language. Before a report or feedback file is saved, passwords, the
+Feedback contains your rating, what you wrote, your Discord name if you give it, your tester
+ID, and the version, build and language. After your first stream (or pull session) of 10
+minutes or more, Pity Sense asks once, in the app, how it went; answering opens *Send
+feedback*, and the file notes that the rating answers that question. Nothing is sent unless
+you send it. The email Pity Sense opens for you has the version and your tester ID in its
+subject. Before a report or feedback file is saved, passwords, the
 Twitch login, game-history links, anything that looks like a key or token, your Windows user
 name and the folders in your user profile are removed from it. A file you email to us goes
 to our support inbox, which only the Pity Sense team reads. This version of Pity Sense never
