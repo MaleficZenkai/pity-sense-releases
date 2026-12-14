@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Terms of Use
 
-*Last updated: 10 December 2026*
+*Last updated: 14 December 2026*
 
 These terms are the agreement between you and **David Gripman**, the person who makes
 Pity Sense ("we", "us"). They cover the Pity Sense desktop app for Windows, its overlay,
@@ -60,7 +60,7 @@ What Pity Sense does with a game:
   history, and sends that link to the publisher's official history server to get the records
   you can see in the game. It does this when you click, and from then on also by itself for
   that game: when Pity Sense starts, around pull sessions and after your stream, unless you switch
-  that off (Settings → Detection). It sends that link nowhere else.
+  that off (Settings → Advanced settings → Detection). It sends that link nowhere else.
 
 It never reads the game's memory, never injects anything into the game, never sends input
 to it, and never changes any game file or setting.
@@ -72,7 +72,7 @@ support. We are not responsible for anything a publisher does to your game accou
 ## 5. Other services
 
 Pity Sense works with services that other companies run — Twitch, OBS Studio, GitHub (where
-updates and game packs come from), Discord (our support channel) and the games'
+updates and game packs come from), Discord (where you can ask other streamers questions; support is by email) and the games'
 publishers. Your use of each is under that company's own terms and privacy policy. We
 don't control them and aren't responsible for them, or for them changing or stopping.
 
