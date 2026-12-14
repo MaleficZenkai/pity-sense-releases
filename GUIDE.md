@@ -36,9 +36,13 @@ installed, it updates itself.
      for the banner it names (*Change* picks another), or *New account*. When you type it,
      it also asks **Is your next 5★ guaranteed?** for the character and light cone banners
      (*Yes — I lost my last 50/50*, *No, it's a 50/50* or *Not sure*).
-   - **You're live-ready** — *Test a pull* sends a pretend pull to your stream to check it.
-     It says whether the overlay is on your stream now, which language your viewers see
-     (*Change*), and has **Start Pity Sense with Windows** ticked (untick it if you'd rather not).
+   - **You're ready** — four lines, each green or with the one button that fixes it: your
+     game (seen now, or *when you open it*), your overlay on your stream, your pity, and Twitch
+     chat (optional). *Try it now* plays a pretend pull on your overlay, in the app and on your
+     stream, and checks that viewers would see it. It's only a test: never counted, saved or
+     said in chat, and the overlay marks it *Test*. **Start Pity Sense with Windows** is ticked
+     (untick it if you'd rather not). Your viewers see the overlay in your panel's language
+     (change it on the Overlay page).
 4. **Open the game's pull screen once** (Star Rail: Warp; Wuthering Waves: Convene; Genshin
    Impact: Wish; Zenless Zone Zero: Signal Search), any banner. That lets Pity Sense line
    itself up with your game.
