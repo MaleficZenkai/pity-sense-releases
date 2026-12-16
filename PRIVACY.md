@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 14 December 2026*
+*Last updated: 15 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -43,10 +43,12 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Which of your newest pulls are already counted**, per banner (their order, rarity and time) | So pulls from the game's history go in at the right place and never twice | With your numbers |
 | **Restore points** (`store\restore-points\`): a full copy of your numbers and settings, made before you put back an earlier day or move in another PC's numbers | So *Undo* can bring everything back | The last 5 restores and 3 moves |
 | **Scenes you chose for the overlay**: the names of your OBS Studio or Streamlabs Desktop scenes you ticked or unticked (`overlayScenes` in `app-settings.json`) | So the overlay and its warnings follow your choice | Until you change or delete them |
-| **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal | Shown in the panel, the 5★ moment and the recap | With your numbers |
-| **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
-| **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
-| **5★ clips**, only if you switch on *Make a short of every 5★* (off by default): vertical videos in the folder you pick, made from your streaming app's own replay files. They hold whatever was on your stream: the game and its sound, your voice, your camera, chat, alerts and music. The list of the latest ones (`five-clips.json`: the 5★, the replay's and the clip's place) and your choices (the folders, length, framing, and the OBS settings as they were before you let Pity Sense change them: `fiveClips` in `app-settings.json`) | So you have a clip of each 5★ to post yourself, if you want to | The videos are yours: Pity Sense never deletes or uploads them. The list: the latest 20 |
+| **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal (from this version on, from a picture whose UID parts are already blacked out) | Shown in the panel, the 5★ moment and the recap | With your numbers |
+| **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull, with your UID blacked out (none is saved when Pity Sense can't tell where the game is in your capture; pictures saved by earlier versions are blacked out once, or deleted if that can't be done) | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
+| **Banner pictures** (`banners-to-learn\`), only when you click *Save this banner for Pity Sense to learn* (shown when Pity Sense couldn't read a banner's featured name): one 1280×720 picture of the banner screen open in your game, with the bottom edge of the game's picture, where the games print your UID, blacked out before it is saved (it isn't saved when Pity Sense can't tell where the game is in your capture) | So you can send it to us with a report, if you want to, to help Pity Sense learn that banner. It is never sent by itself | The newest 40 |
+| **Video tests** (`video-tests\`), only if you start one from the command line (`--video-test`, a tool for testing detection on a pull video playing in a browser): what the test saw (pulls, stars, names read, 50/50s, times in the video) and at most 6 pictures of the video with the UID area blacked out. Nothing from a test is counted, shown on stream or sent anywhere | To test detection on other players' public videos | Until you delete them |
+| **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default), every frame with your UID blacked out (videos saved by earlier versions are deleted once) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
+| **5★ clips**, only if you switch on *Make a short of every 5★* (off by default): vertical videos in the folder you pick, made from your streaming app's own replay files. **Not made in this version:** the switch is off, because Pity Sense can't yet be sure where the game is in your stream, so it couldn't black out your UID on every frame. Clips made by earlier versions stay in your folder. They hold whatever was on your stream: the game and its sound, your voice, your camera, chat, alerts and music. The list of the latest ones (`five-clips.json`: the 5★, the replay's and the clip's place) and your choices (the folders, length, framing, and the OBS settings as they were before you let Pity Sense change them: `fiveClips` in `app-settings.json`) | So you have a clip of each 5★ to post yourself, if you want to | The videos are yours: Pity Sense never deletes or uploads them. The list: the latest 20 |
 | **Logs** (`logs\`): what the app and the detector did, with passwords, tokens and history links cut out | To find problems | Daily logs 14 days; `app.log` rolled over at 2 MB |
 | **Crash dumps** (`Crashpad\`), if the app crashes | To find the cause, if you send one | 10 newest. Never uploaded |
 | **Whether Pity Sense closed normally** (`run.json`), and if it didn't, the time, the version and that run's last log lines (`last-crash.json`) | So the next start can ask whether you want to report it | Until the next start, or until you answer |
@@ -84,7 +86,7 @@ service or computer gets the file too, under its own policy. Set a password if y
 to be able to read it. Files saved before you set one stay as they are.
 
 Pity Sense captures **only the game window you pick** (video only, never your microphone or
-camera), or the OBS capture or capture card that shows the game. To find the game, it looks at the titles of the windows open on your PC and, when OBS
+camera), or the OBS capture or capture card that shows the game — and, only during a video test you start yourself from the command line, the one window you name for it (a browser or video player, never a game's or launcher's window). To find the game, it looks at the titles of the windows open on your PC and, when OBS
 is connected, the program names OBS lists for them; to find your streaming app, it looks at
 which programs are running and which streaming apps are installed. None of these lists is
 saved or sent anywhere. Pictures of the game can show what the game shows — for
@@ -97,6 +99,16 @@ only drawn on the panel's screen: it isn't saved, sent anywhere or written to th
 notification asks Windows whether notifications are allowed right now and shows nothing more
 than "5★ at 75 — won the 50/50?" with its buttons, and nothing about it is stored. The shortcuts
 react only to their own keys while they are on, and never record what you type.
+
+<!-- [play-b] app/lib/elevate.js, app/lib/miniwin.js; docs/SECURITY.md "Running with administrator permission" -->
+**Permission to see games that run as administrator** (only if you ask for it). If Windows won't let Pity
+Sense see your game because the game runs as administrator, Pity Sense can restart itself with the same
+permission. Windows asks you first, every time, with its own prompt; Pity Sense never answers it for you.
+While it runs that way (or if Windows doesn't say whether it does) it doesn't open links (it copies them for
+you), keeps the mod page off and doesn't install updates. It never sets itself up to start with that
+permission later: each time, it's your choice and Windows' prompt. The **mini pity
+window**, if you turn it on, is an ordinary Pity Sense window over your game showing your own numbers; it
+remembers where you put it in Pity Sense's settings, and it never reads or changes the game.
 
 ## 2. What leaves your PC, and when
 
@@ -219,7 +231,8 @@ its own key and the language chosen until the mod clears that page's data.
 
 ### Links you click
 Links in the app (the user guide, Twitch, GitHub, OBS) open in your own web browser, under
-that website's policies.
+that website's policies. While Pity Sense runs with administrator permission, it copies the link
+instead, for you to paste into your browser.
 
 ## 3. What we never do
 
@@ -234,6 +247,10 @@ that website's policies.
   advertising.
 
 ## 4. What we receive — only what you send us
+
+**Banner pictures.** A picture you saved with *Save this banner for Pity Sense to learn* reaches us only if you attach it
+to an email or report yourself. It shows the banner screen of your game (the banner's art, names and your currency), with
+the bottom edge blacked out where the games print your UID. Check it before you send it.
 
 **Diagnostics file.** *Settings → Advanced settings → Help and testing → Save diagnostics* makes a file on your PC. It is
 created only when you click, and it reaches us only if you send it. It contains: the
@@ -254,7 +271,8 @@ menu, and the question Pity Sense asks after it closed unexpectedly) and *Send f
 shows you every part of it and the full text of each text part; when you save it, it shows
 the file in its folder and opens your own email app with a new message to
 pitysensesupport@gmail.com, so you can attach the file and send it. Pity Sense doesn't attach
-or send anything itself: the file reaches us only if you send that email. A problem report contains:
+or send anything itself: the file reaches us only if you send that email. Problem reports saved by earlier
+versions keep only their text: their pictures and videos are taken out once. A problem report contains:
 
 - what you typed (what happened, what you expected) and, if you give it, your Discord name;
 - your *tester ID* (section 1), so we can tell your reports apart and reply about them;
@@ -284,11 +302,10 @@ or send anything itself: the file reaches us only if you send that email. A prob
 - **only if you tick it**, *screenshots*: a picture of the Pity Sense window and the last
   picture of your game, plus the pictures saved with the pull you picked. You see each one
   and can leave any of them out. **They can show whatever was on screen**, for example your
-  game, your in-game name, chat or other windows. Pity Sense blacks out the bottom corners
-  of the game picture, where the games print your UID, but check the pictures yourself;
-- **only if you tick it** (offered only when Pity Sense recorded the pull you picked, with
-  *pull recordings* on), *the video of that pull*: the game window as Pity Sense recorded it,
-  which can show your in-game name and anything else in the game's window.
+  game, your in-game name, chat or other windows. Pity Sense adds the game picture only when
+  it shows the banner or results screen, blacks out your UID on it and checks it after saving,
+  and hides game pictures while it takes the picture of its window, but check the pictures yourself.
+  A video of a pull is never added to a report.
 
 Feedback contains your rating, what you wrote, your Discord name if you give it, your tester
 ID, and the version, build and language. After your first stream (or pull session) of 10
