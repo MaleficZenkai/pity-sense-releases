@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Terms of Use
 
-*Last updated: 14 December 2026*
+*Last updated: 15 December 2026*
 
 These terms are the agreement between you and **David Gripman**, the person who makes
 Pity Sense ("we", "us"). They cover the Pity Sense desktop app for Windows, its overlay,
@@ -93,7 +93,8 @@ If you send us ideas or feedback, we may use them freely, without owing you anyt
 ## 7. Updates and remote switches
 
 Pity Sense checks for updates and downloads them by itself, and installs them when you
-quit it or click *Restart now*. It also downloads signed game packs (new characters,
+quit it or click *Restart now* (while you run it with administrator permission, updates wait
+until you open it normally). It also downloads signed game packs (new characters,
 banners and screen labels), and we may switch optional features off remotely (for example
 if a game update breaks one). By using Pity Sense you agree to this. These terms apply to
 every update.
