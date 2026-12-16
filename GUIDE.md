@@ -50,6 +50,36 @@ installed, it updates itself.
 You can skip any step (*Skip setup*) and do it later from *Pity tools*. Setup is asked only
 once, even if Pity Sense later moves to another port.
 
+## If you just play
+You don't need to stream to use Pity Sense. On the first setup screen, **How will you use
+Pity Sense?** asks *I stream* or *I just play*. Pick **I just play** and:
+- setup skips the streaming steps (your streaming app, the overlay, Twitch). It's your game,
+  your pity, then **You're ready**: your game, your pity, and your game's history (optional:
+  *Link it* reads the pulls you made while Pity Sense was closed; skipping it is fine).
+- Live, Settings and Pity tools say nothing about OBS, the overlay or "your stream", and never
+  warn about them. The Overlay page and the stream cards are gone.
+- Settings starts with **How you use Pity Sense**: switch back to *I stream* there, and turn on
+  the **5★ sound**, a short chime on this PC when a 5★ lands. The streaming settings are folded
+  away under **Streaming (off)**, kept as you left them; its *I stream* button brings them back.
+- **5★ moments**: when a 5★ lands and Pity Sense needs to know whether you won the 50/50, the
+  question waits on Live (*Won the 50/50* / *Lost*) until you answer. Pity Sense also sends it as a
+  Windows notification with *Won* / *Lost* while its own window isn't the one in front. Over a
+  full-screen or borderless game, or with Do not disturb on (Windows 11 can turn it on by itself
+  while you play), Windows doesn't pop it up: it waits in the notification centre (Windows + N).
+  Answer whichever you see first; the other one then answers nothing and just opens Pity Sense.
+  While you're presenting your screen it isn't sent at all. With the **5★ sound** on, the chime
+  plays either way. (This hasn't been tried in a real full-screen game yet: please tell us what
+  you see.) Live's **5★ moments** card turns the sound on or off and has *Try it now*.
+
+Streaming after all? Settings → *How you use Pity Sense* → **I stream** (or, while streaming,
+Settings → Advanced settings → App → **I just play** to go the other way). Nothing is lost
+either way. If you used Pity Sense before this choice existed, you're on *I stream*, as before.
+
+**Streaming, with OBS closed.** In *I stream*, Pity Sense only checks your overlay, OBS and your
+scenes while your streaming app is open or you're live. With OBS (or Streamlabs) closed, Live
+says **OBS is closed** (or *Your streaming app is closed*) in grey, and nothing about the overlay
+is a warning. The checks start by themselves the moment you open it or go live.
+
 ## Streamlabs and other streaming apps
 The overlay is a web page your streaming app shows as a **browser source**. It works in any
 app that has one — OBS Studio, Streamlabs Desktop, XSplit, Meld, PRISM, vMix —
@@ -298,6 +328,8 @@ The pictures are made on your PC. Nothing is uploaded, and there's no game art, 
 
 ### A short of every 5★
 
+**Off in this version:** Pity Sense can't yet be sure where the game sits in your stream, so it couldn't black out your UID on every frame. The switch comes back when it can. What follows describes how it works when it's on.
+
 *Settings → 5★ clips* (off by default) makes a vertical clip of 20–30 seconds with your 5★ card on it. It uses your streaming app's **replay buffer**, so you need OBS Studio or Streamlabs Desktop on the same PC.
 
 1. Switch it on and pick a folder.
@@ -486,7 +518,53 @@ it's doing and lets you choose:
 The one in use is marked **In use**, with why: *picked by you*, *remembered from before*,
 *named for the game* or *found the Warp screen*. Pick one if Pity Sense chose the wrong
 capture, or ahead of time; *Automatic* hands the choice back. Running Pity Sense as
-administrator (like the game) also works, without OBS.
+administrator (like the game) also works, without OBS: see the next section.
+
+## Star Rail without OBS
+<!-- [play-b] app/lib/elevate.js; js/elevate-panel.js; docs/SECURITY.md "Running with administrator permission" -->
+Honkai: Star Rail usually runs as administrator (Genshin Impact and Zenless Zone Zero often do too), and
+Windows doesn't let a normal program see a window like that. With OBS open and showing the game, Pity Sense
+reads it from there (above). If you **just play**, with no OBS, Live shows a note: *Windows doesn't let Pity
+Sense see Honkai: Star Rail, because the game runs as administrator*, with the button **Restart Pity Sense
+with permission to see Honkai: Star Rail**.
+
+- Click it, then **Continue**. **Windows itself asks** (its blue *User Account Control* box: *Do you want to
+  allow this app to make changes?*). Pity Sense never answers or skips that box for you.
+- **Yes**: Pity Sense closes and opens again with permission, in the same place, with all your numbers. The
+  note goes once it sees the game.
+- **No**: nothing changes, and the panel says so. Pity Sense keeps running as before; you can try again any time.
+- The same button is in *Settings → While you play → Permission to see games that run as administrator*.
+
+Windows asks **every time** Pity Sense restarts this way; it doesn't set itself up to start with permission
+by itself. (An option to start with permission at sign-in is held back until Pity Sense can do it safely.)
+
+While Pity Sense runs **with permission**, a few things are different, to keep your PC safe
+(Settings says "On now"):
+- **Links** (help pages, email) aren't opened by Pity Sense: they're copied, and you paste them into your browser.
+- **The mod page** stays off.
+- **Updates** wait: Pity Sense says when one is out, and it installs the next time you open Pity Sense normally
+  (from the Start menu).
+- Dragging a file from a normal window onto Pity Sense doesn't work (Windows blocks it): use the buttons instead.
+
+Only do this on your own PC, and only if you don't use OBS: with OBS open, nothing here is needed. If Windows
+asks for an administrator's password because your account isn't one, the copy that starts would belong to
+that other account: Pity Sense notices, says so and closes it, and yours keeps running.
+
+## Mini window
+<!-- [play-b] app/lib/miniwin.js, mini.html -->
+A small window with your **pity**, the **50/50** (or *Guaranteed*) and your **last 5★**, always on top of
+your game, in the same looks as the stream card (*Classic*, *Big & simple*, *Hype*). Off by default: turn
+on **Mini pity window** in *Settings → While you play*, or in the tray menu.
+
+- **Move it**: drag it anywhere. It remembers where it was, and if that screen isn't there any more (a monitor
+  unplugged), it comes back onto one that is.
+- **Lock it in place**: clicks then go through it to your game. Unlock it to move it again.
+- **Hide it for now**: *Settings → While you play*, the tray menu, or a shortcut you pick in *Settings →
+  Shortcuts* (it has none until you do; it only hides and shows the window while it's on). It comes back the same way.
+- It never takes the keyboard from your game, and it's an ordinary Pity Sense window: nothing is put into
+  the game or read from it.
+- It shows over games in **borderless** or **windowed** mode. In **exclusive full screen** the game can
+  draw over it: if you don't see it, switch the game to borderless or windowed in its graphics settings.
 
 ## Twitch extras (optional, all off by default)
 Settings → Twitch and chat → **Connect Twitch**. Pity Sense shows a short code:
