@@ -1,7 +1,7 @@
 <!-- Draft — to be reviewed by a lawyer before Pity Sense is sold. -->
 # Pity Sense — Privacy Policy
 
-*Last updated: 15 December 2026*
+*Last updated: 16 December 2026*
 
 This policy explains what information the Pity Sense desktop app for Windows ("Pity
 Sense") uses, where it goes and what you can do about it. Pity Sense is made by **David
@@ -19,6 +19,8 @@ Sense Discord, https://discord.gg/EgxNcPzcWs
   for a game, send that game's own history link to **the game publisher's official server**
   (when you click, and by itself at start, around pull sessions and after your stream, unless
   you switch that off).
+  During a **video test** you start yourself (a testing tool), it also plays one public **YouTube**
+  video.
 - **Report a problem** and **Send feedback** only make a file on your PC. You see everything
   in it before it's saved, and it reaches us only if you email it to us yourself, privately.
   Nothing is ever sent automatically, also not after a crash.
@@ -46,7 +48,7 @@ All of this stays in your Windows user's data folder, `%APPDATA%\Pity Sense` (Tr
 | **Small pictures of your 5★ (and 4★) items**, cut from your own game capture at the reveal (from this version on, from a picture whose UID parts are already blacked out) | Shown in the panel, the 5★ moment and the recap | With your numbers |
 | **Pull pictures** (`captures\`): a few 960×540 screenshots of the game window per pull, with your UID blacked out (none is saved when Pity Sense can't tell where the game is in your capture; pictures saved by earlier versions are blacked out once, or deleted if that can't be done) | Shown in the pull log, so you can check a pull | 30 days, at most 300 MB |
 | **Banner pictures** (`banners-to-learn\`), only when you click *Save this banner for Pity Sense to learn* (shown when Pity Sense couldn't read a banner's featured name): one 1280×720 picture of the banner screen open in your game, with the bottom edge of the game's picture, where the games print your UID, blacked out before it is saved (it isn't saved when Pity Sense can't tell where the game is in your capture) | So you can send it to us with a report, if you want to, to help Pity Sense learn that banner. It is never sent by itself | The newest 40 |
-| **Video tests** (`video-tests\`), only if you start one from the command line (`--video-test`, a tool for testing detection on a pull video playing in a browser): what the test saw (pulls, stars, names read, 50/50s, times in the video) and at most 6 pictures of the video with the UID area blacked out. Nothing from a test is counted, shown on stream or sent anywhere | To test detection on other players' public videos | Until you delete them |
+| **Video tests** (`video-tests\`), only if you start one yourself, from the command line (`--video-test`) or with a request file in `video-tests\requests\` (a tool for testing detection on a public pull video): what the test saw (pulls, stars, names read, 50/50s, times in the video), the video's id, title, length and picture size, and the request files and their outcome. No picture of the video is kept. Nothing from a test is counted, shown on stream or sent anywhere | To test detection on other players' public videos | Until you delete them |
 | **Pull videos** (`clips\`), only if you switch on *Save a video of each pull* (off by default), every frame with your UID blacked out (videos saved by earlier versions are deleted once) | To check and improve detection | Newest 60, at most 2 GB, 30 days |
 | **5★ clips**, only if you switch on *Make a short of every 5★* (off by default): vertical videos in the folder you pick, made from your streaming app's own replay files. **Not made in this version:** the switch is off, because Pity Sense can't yet be sure where the game is in your stream, so it couldn't black out your UID on every frame. Clips made by earlier versions stay in your folder. They hold whatever was on your stream: the game and its sound, your voice, your camera, chat, alerts and music. The list of the latest ones (`five-clips.json`: the 5★, the replay's and the clip's place) and your choices (the folders, length, framing, and the OBS settings as they were before you let Pity Sense change them: `fiveClips` in `app-settings.json`) | So you have a clip of each 5★ to post yourself, if you want to | The videos are yours: Pity Sense never deletes or uploads them. The list: the latest 20 |
 | **Logs** (`logs\`): what the app and the detector did, with passwords, tokens and history links cut out | To find problems | Daily logs 14 days; `app.log` rolled over at 2 MB |
@@ -86,7 +88,7 @@ service or computer gets the file too, under its own policy. Set a password if y
 to be able to read it. Files saved before you set one stay as they are.
 
 Pity Sense captures **only the game window you pick** (video only, never your microphone or
-camera), or the OBS capture or capture card that shows the game — and, only during a video test you start yourself from the command line, the one window you name for it (a browser or video player, never a game's or launcher's window). To find the game, it looks at the titles of the windows open on your PC and, when OBS
+camera), or the OBS capture or capture card that shows the game — and, only during a video test you start yourself, the one window you name for it (a browser or video player, never a game's or launcher's window) or the hidden YouTube player Pity Sense opens for that test (below). To find the game, it looks at the titles of the windows open on your PC and, when OBS
 is connected, the program names OBS lists for them; to find your streaming app, it looks at
 which programs are running and which streaming apps are installed. None of these lists is
 saved or sent anywhere. Pictures of the game can show what the game shows — for
@@ -228,6 +230,16 @@ and answer a 50/50; you see their name, with *Undo*. The numbers and presses are
 the mod's browser and your PC. Nothing goes over the internet or to us. A device's network address
 is used to answer it and to limit how often it may ask, and isn't saved. The mod's browser keeps
 its own key and the language chosen until the mod clears that page's data.
+
+### YouTube — only during a video test you start
+A video test started with a link (a request file or `--url`) plays that one public YouTube video in a
+hidden, muted Pity Sense window that is never shown: Pity Sense opens `www.youtube.com` for it (and
+Google's cookie-consent page, if YouTube shows one; YouTube's own page may load other sites inside it, such as its
+ads). YouTube, Google and those sites receive what any visit sends:
+your IP address, the video asked for and what their page reports, and they may show ads before the
+video. The window uses a fresh session kept only in memory, so it carries none of your own YouTube or
+Google sign-ins or cookies, and everything from it is wiped when the test ends. Nothing is downloaded,
+and nothing from the test goes to us. YouTube's terms and Google's privacy policy apply.
 
 ### Links you click
 Links in the app (the user guide, Twitch, GitHub, OBS) open in your own web browser, under
